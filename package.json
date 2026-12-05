@@ -1,0 +1,17 @@
+{
+  "name": "omni-commerce",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "zustand": "^5.1.0"
+  }
+}

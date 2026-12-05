@@ -1,0 +1,4 @@
+packages:
+  - "apps/store"
+  - "apps/admin-panel"
+  - "packages/*"

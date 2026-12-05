@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.turbo/
+out/
+dist/
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+
+p.md
