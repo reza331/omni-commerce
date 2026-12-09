@@ -40,7 +40,8 @@ export async function POST(request: NextRequest) {
                 body: JSON.stringify(body),
                 headers: {
                     'Content-Type': 'application/json',
-                }
+                },
+                signal:request.signal
             })
         } catch (error) {
             if (error instanceof TypeError) {

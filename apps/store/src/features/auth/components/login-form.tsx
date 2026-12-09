@@ -1,13 +1,13 @@
 'use client'
 import { AuthLogin, NormalizedError } from '@repo/shared'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
 import { emailRegisterOptions, passwordRegisterOptions } from '../validate/inputs-validations'
 import { authApi } from '../services/auth.service'
-import { useAuthActions } from '../stores/auth-store'
-import { usePathname, useRouter } from 'next/navigation'
-import { authSignalKey } from './me-layout'
+import { authSignalKey } from './auth-sync'
+import { useRouter } from 'next/navigation'
+import { useQueryClient } from '@tanstack/react-query'
 
 export default function LoginForm() {
 
@@ -21,18 +21,17 @@ export default function LoginForm() {
             password: 'Password123!'
         }
     })
-    const { setUser } = useAuthActions()
     const router = useRouter()
-
+    const qc = useQueryClient()
     const loginSubmit = async (data: AuthLogin) => {
         if (isLoading) return
         setIsLoading(true)
         try {
-            const apiData = await authApi.login(data)
-            setUser(apiData.data)
+            await authApi.login(data)
             setIsError(false)
             setMessage('Logged in successfully!')
             localStorage.setItem(authSignalKey, crypto.randomUUID())
+            await qc.invalidateQueries({ queryKey: ['me'] })
             router.replace('/')
             router.refresh()
             setTimeout(() => setMessage(''), 2000)
@@ -44,7 +43,6 @@ export default function LoginForm() {
             setIsLoading(false)
         }
     }
-
     return (
         <form onSubmit={handleSubmit(loginSubmit)} className="flex flex-col my-5 gap-4">
             {/* Email */}

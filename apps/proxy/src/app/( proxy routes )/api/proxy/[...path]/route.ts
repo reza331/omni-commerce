@@ -10,7 +10,8 @@ const apiRequest = async (request: NextRequest, url: string, headers: Headers, b
             headers,
             body,
             cache: 'no-store',
-            redirect: 'manual'
+            redirect: 'manual',
+            signal: request.signal
         })
     } catch (error) {
         if (error instanceof TypeError) {

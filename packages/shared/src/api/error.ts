@@ -1,5 +1,3 @@
-import axios from 'axios'
-
 export interface NormalizedError {
     status?: number | null,
     code?: string | null,
@@ -24,18 +22,6 @@ export class NetworkError extends Error {
 }
 
 export const normalizeError = (error: unknown): NormalizedError => {
-
-
-    if (axios.isAxiosError(error)) {
-        const data = error.response?.data
-        return {
-            message: data?.error?.message ?? error.message,
-            code: data?.error?.code ?? error.code ?? null,
-            status: error.response?.status ?? null
-        }
-    }
-
-
     if (error instanceof HttpError) {
         return {
             message: error.message,

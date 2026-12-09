@@ -1,5 +1,5 @@
-import LoginForm from "@/features/auth/components/login-form"
 import { ThemeControl } from "@repo/shared"
+import LoginForm from "@/features/auth/components/login-form"
 export default function LoginPage() {
     return (
         <div className="h-screen flex items-center justify-center">

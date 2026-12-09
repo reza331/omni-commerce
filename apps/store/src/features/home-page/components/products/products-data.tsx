@@ -14,7 +14,7 @@ export default function ProductsData() {
 
 async function ProductsContent() {
     let data: ProductsResponse | null
-    const initialParams = 'limit=100'
+    const initialParams = 'limit=60'
     try {
         data = (await productsApi.getAll(initialParams)).data
     } catch {

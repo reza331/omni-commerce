@@ -38,7 +38,8 @@ export async function POST(request: NextRequest) {
                 body: JSON.stringify({ refreshToken }),
                 headers: {
                     'Content-Type': 'application/json',
-                }
+                },
+                signal: request.signal
             })
         } catch (error) {
             if (error instanceof TypeError) {

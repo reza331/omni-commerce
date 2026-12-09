@@ -1,23 +1,26 @@
 import { api } from "@/api/api";
-import { AuthLogin, User } from "@repo/shared";
+import type { AuthLogin, User } from "@repo/shared";
 
 export const authApi = {
-    login: (loginData: AuthLogin) => {
+    login: (loginData: AuthLogin, signal?: AbortSignal) => {
         return api<User>('/auth/login', {
             method: 'POST',
             body: JSON.stringify(loginData),
-            credentials: 'include'
+            credentials: 'include',
+            signal
         })
     },
-    me: () => {
+    me: (signal?: AbortSignal) => {
         return api<{ data: User }>('/proxy/auth/me', {
-            credentials: 'include'
+            credentials: 'include',
+            signal
         })
     },
-    logout: () => {
+    logout: (signal?: AbortSignal) => {
         return api('/auth/logout', {
-            method:'POST',
-            credentials: 'include'
+            method: 'POST',
+            credentials: 'include',
+            signal
         })
     }
 }

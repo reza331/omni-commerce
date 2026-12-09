@@ -4,7 +4,7 @@ import '@/styles/globals.css'
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/shared/components/navbar/navbar";
 import Providers from "./providers";
-import MeLayout from "@/features/auth/components/me-layout";
+import AuthSync from "@/features/auth/components/auth-sync";
 import { Toaster } from "sonner";
 
 const geistSans = Geist({
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           themes={['dark', 'light']}
         >
           <Providers>
-            <MeLayout>
+            <AuthSync>
               <Navbar />
               <Toaster
                 position="top-left"
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 duration={3000}
               />
               {children}
-            </MeLayout>
+            </AuthSync>
           </Providers>
         </ThemeProvider>
       </body>

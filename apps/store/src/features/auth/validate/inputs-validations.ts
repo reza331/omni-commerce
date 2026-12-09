@@ -1,5 +1,5 @@
-import { AuthLogin } from "@repo/shared";
-import { RegisterOptions } from "react-hook-form";
+import type { AuthLogin } from "@repo/shared";
+import type { RegisterOptions } from "react-hook-form";
 
 export const emailRegisterOptions: RegisterOptions<AuthLogin, 'email'> = {
     required: 'Email is required',

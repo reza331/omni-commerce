@@ -36,7 +36,8 @@ export async function POST(request: NextRequest) {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${accessToken}`
-                }
+                },
+                signal: request.signal
             })
         } catch (error) {
             if (error instanceof TypeError) {
@@ -46,8 +47,6 @@ export async function POST(request: NextRequest) {
         }
         // set data
         let data = await res.json()
-        console.log(data);
-        
         // http erros
         if (!res.ok) throw new HttpError(data?.error?.message ?? `Failed with ${res.status} status`, res.status, data?.error?.code ?? `HTTP_ERROR_${res.status}`)
         // create response

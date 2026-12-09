@@ -1,6 +1,7 @@
 'use client'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
-import { PropsWithChildren, useState } from 'react'
+import { useState } from 'react'
+import type { PropsWithChildren } from 'react'
 
 export default function Providers({ children }: PropsWithChildren) {
 
@@ -11,5 +12,5 @@ export default function Providers({ children }: PropsWithChildren) {
             {children}
         </QueryClientProvider>
     )
-    
+
 }
