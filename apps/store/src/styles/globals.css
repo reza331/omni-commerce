@@ -1,0 +1,6 @@
+@source "../../../../packages/shared/src/";
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: all;
+}
+

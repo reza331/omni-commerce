@@ -1,4 +1,5 @@
 packages:
   - "apps/store"
   - "apps/admin-panel"
+  - "apps/proxy"
   - "packages/*"
