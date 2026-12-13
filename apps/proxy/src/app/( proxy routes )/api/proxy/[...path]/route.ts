@@ -1,5 +1,6 @@
+import { refreshOnce } from "@/utils/utils"
 import { HttpError, NetworkError, normalizeError } from "@repo/shared"
-import { NextRequest } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 
 const baseUrl = process.env.API_URL
 
@@ -19,54 +20,6 @@ const apiRequest = async (request: NextRequest, url: string, headers: Headers, b
         }
         throw error
     }
-}
-
-const refresh = async (request: NextRequest) => {
-    try {
-        const res = await fetch(
-            new URL('/api/auth/refresh', request.url),
-            {
-                method: 'POST',
-                headers: {
-                    cookie: request.headers.get('cookie') ?? ''
-                },
-                cache: 'no-store'
-            }
-        )
-        if (!res.ok) return null
-        const data = await res.json()
-        return {
-            accessToken: data?.data?.accessToken,
-            cookies: res.headers.getSetCookie()
-        }
-    } catch {
-        return null
-    }
-}
-
-const refreshPromises = new Map<string, Promise<{ accessToken: string, cookies: string[] } | null>>()
-
-const refreshOnce = (request: NextRequest) => {
-    const refreshToken = request.cookies.get('refresh_token')?.value
-    if (!refreshToken) return Promise.resolve(null)
-    const existingPromise = refreshPromises.get(refreshToken)
-    if (existingPromise) return existingPromise
-    const promise = refresh(request)
-    refreshPromises.set(refreshToken, promise)
-    promise.then(result => {
-        if (!result) {
-            refreshPromises.delete(refreshToken)
-            return
-        }
-        setTimeout(() => {
-            if (refreshPromises.get(refreshToken) === promise) {
-                refreshPromises.delete(refreshToken)
-            }
-        }, 5000)
-    }).catch(() => {
-        refreshPromises.delete(refreshToken)
-    })
-    return promise
 }
 
 const allowedOrigins = [
@@ -90,6 +43,13 @@ async function handler(request: NextRequest, context: { params: Promise<{ path: 
     let refreshedCookies: string[] = []
     try {
         // check origins
+        // const origin = request.headers.get('origin')
+        // if (!origin || !allowedOrigins.includes(origin)) {
+        //     return NextResponse.json(
+        //         { message: 'Origin not allowed' },
+        //         { status: 403 }
+        //     )
+        // }
         // url formating
         if (!baseUrl) throw new Error('Api url not found')
         const { path } = await context.params
@@ -167,7 +127,7 @@ export async function OPTIONS(request: NextRequest) {
     if (!origin || !allowedOrigins.includes(origin)) {
         return new Response(null, { status: 403 })
     }
-    headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS')
+    headers.set('Access-Control-Allow-Methods', 'GET , POST , PATCH , PUT , DELETE , OPTIONS')
     headers.set('Access-Control-Allow-Headers', 'Content-Type')
     return new Response(null, {
         status: 204,

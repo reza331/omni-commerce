@@ -14,6 +14,11 @@ export default function useFilterLogic() {
   }
 
   useEffect(() => {
+    setSearh(searchParams.get('q') ?? '')
+    setIntracted(false)
+  }, [searchParams])
+
+  useEffect(() => {
     if (!intracted) return
     const timer = setTimeout(() => {
       const params = new URLSearchParams(searchParams.toString())
@@ -21,10 +26,10 @@ export default function useFilterLogic() {
       if (!search) params.delete('q')
       const query = params.toString()
       window.history.pushState(null, '', query ? `?${query}` : window.location.pathname)
-    }, 700)
+    }, 400)
     return () => clearTimeout(timer)
   }, [intracted, search])
 
-  return { search, setSearh, setIntracted , clearFilters }
+  return { search, setSearh, setIntracted, clearFilters }
 
 }

@@ -14,13 +14,15 @@ export default function ProductsData({ q, categoryId }: { q?: string, categoryId
 
 async function ProductsContent({ q, categoryId }: { q?: string, categoryId?: string }) {
     let data: ProductsResponse | null
-    const initialParams = `limit=60${q ? `&q=${q}` : ''}${categoryId ? `&categoryId=${categoryId}` : ''}`    
+    const initialParams = new URLSearchParams({limit:'60'})
+    if (q) initialParams.set('q', q)
+    if (categoryId) initialParams.set('categoryId', categoryId)
     try {
-        data = (await productsApi.getAll(initialParams)).data
+        data = (await productsApi.getAll(initialParams.toString())).data
     } catch {
         data = null
     }
     return (
-        <ProductsContainer initialParams={initialParams} data={data} />
+        <ProductsContainer initialParams={initialParams.toString()} data={data} />
     )
 }

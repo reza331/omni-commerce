@@ -1,3 +1,4 @@
+import { refreshOnce } from "@/utils/utils";
 import { HttpError, NetworkError, normalizeError } from "@repo/shared";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -18,6 +19,24 @@ function corsHeaders(origin: string | null) {
     return headers
 }
 
+const apiRequest = async (request: NextRequest, accessToken?: string) => {
+    try {
+        return await fetch(`${process.env.API_URL}/auth/logout`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${accessToken}`
+            },
+            signal: request.signal,
+            body: JSON.stringify({})
+        })
+    } catch (error) {
+        if (error instanceof TypeError) {
+            throw new NetworkError('Unable to connect to server')
+        }
+        throw error
+    }
+}
+
 export async function POST(request: NextRequest) {
     try {
         // const origin = request.headers.get('origin')
@@ -29,21 +48,14 @@ export async function POST(request: NextRequest) {
         // }
         // cookie token
         const accessToken = request.cookies.get('access_token')?.value ?? ''
-        let res
         // try connecting
-        try {
-            res = await fetch(`${process.env.API_URL}/auth/logout`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${accessToken}`
-                },
-                signal: request.signal
-            })
-        } catch (error) {
-            if (error instanceof TypeError) {
-                throw new NetworkError('Unable to connect to server')
+        let res = await apiRequest(request, accessToken)
+        // 401
+        if (res.status === 401) {
+            const result = await refreshOnce(request)
+            if (result && result.accessToken) {
+                res = await apiRequest(request, result.accessToken)
             }
-            throw error
         }
         // set data
         let data = await res.json()
