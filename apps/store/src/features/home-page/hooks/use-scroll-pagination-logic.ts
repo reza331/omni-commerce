@@ -3,6 +3,7 @@ import { FetchNextPageOptions, InfiniteData, InfiniteQueryObserverResult } from 
 import { useEffect, useRef, useState } from "react"
 
 export default function useScrollPaginationLogic(
+    isLoading:boolean ,
     queryData: InfiniteData<ProductsResponse | null, unknown> | undefined,
     hasNextPage: boolean,
     isFetchingNextPage: boolean,
@@ -24,7 +25,7 @@ export default function useScrollPaginationLogic(
         })
         if (triggerElem.current) observer.observe(triggerElem.current)
         return () => observer.disconnect()
-    }, [isFetchingNextPage])
+    }, [isFetchingNextPage , isLoading])
 
     useEffect(() => {
         const loadMore = async () => {

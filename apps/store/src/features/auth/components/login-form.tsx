@@ -31,6 +31,7 @@ export default function LoginForm() {
             setIsError(false)
             setMessage('Logged in successfully!')
             localStorage.setItem(authSignalKey, crypto.randomUUID())
+            await qc.cancelQueries({ queryKey: ['me'] })
             await qc.invalidateQueries({ queryKey: ['me'] })
             router.replace('/')
             router.refresh()

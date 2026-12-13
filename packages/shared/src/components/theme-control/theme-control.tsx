@@ -15,7 +15,7 @@ const ThemeControl = () => {
     if(!mounted) return null
 
     return (
-        <label className="swap swap-rotate">
+        <label className="swap swap-rotate btn btn-circle btn-ghost">
             {/* this hidden checkbox controls the state */}
             <input onChange={() => setTheme(theme === 'dark' ? 'light' : 'dark')} checked={theme === 'dark'} type="checkbox" className="theme-controller" />
 

@@ -1,8 +1,12 @@
-export interface NormalizedError {
-    status?: number | null,
-    code?: string | null,
-    message: string
-}
+import z from "zod"
+
+export const normalizedErrorSchema = z.object({
+    status: z.number().optional(),
+    code: z.string().optional(),
+    message: z.string()
+})
+
+export type NormalizedError = z.infer<typeof normalizedErrorSchema>
 
 export class HttpError extends Error {
     constructor(message: string, status: number, code: string) {
@@ -41,16 +45,20 @@ export const normalizeError = (error: unknown): NormalizedError => {
     if (error instanceof Error) {
         return {
             message: error.message,
-            code: null,
-            status: null
+            code: undefined,
+            status: undefined
         }
     }
 
     return {
         message: 'Unknown error',
-        code: null,
-        status: null
+        code: undefined,
+        status: undefined
     }
 
+}
+
+export const isNormalizedError = (error: unknown): error is NormalizedError => {
+    return normalizedErrorSchema.safeParse(error).success
 }
 

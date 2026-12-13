@@ -1,6 +1,6 @@
 export default function ProductCardSkeleton() {
     return (
-        <div className="relative size-full bg-base-100 rounded-[20px] shadow-sm shadow-black/15   overflow-hidden cursor-pointer transition-transform hover:scale-[1.02]">
+        <div className="relative size-full bg-base-100 rounded-[20px] shadow-sm shadow-black/15  cursor-default select-none overflow-hidden">
             {/* info + image */}
             <div className="p-1">
                 <div className="w-full h-25 lg:h-45 p-2 bg-A rounded-2xl skeleton">

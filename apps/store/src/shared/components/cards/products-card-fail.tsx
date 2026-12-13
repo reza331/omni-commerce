@@ -4,21 +4,21 @@ import { MdImageNotSupported } from 'react-icons/md'
 
 export default function ProductsCardFail() {
     return (
-        <div className="relative size-full bg-B text-text-A rounded-[20px] shadow-sm shadow-black/15  overflow-hidden">
+        <div className="relative size-full bg-base-100 rounded-[20px] shadow-sm shadow-black/15  overflow-hidden">
             {/* info + image */}
             <div className="p-1">
-                <div className="w-full flex items-center justify-center h-25 lg:h-45 p-2 bg-A rounded-2xl text-text-A/50">
+                <div className="w-full flex items-center justify-center h-25 lg:h-45 p-2 bg-base-300 rounded-2xl text-base-content/50">
                     <MdImageNotSupported className='size-6 lg:size-10' />
                 </div>
                 <div className="w-full p-2">
                     {/* title */}
-                    <h2 className="flex items-center gap-1 text-xs lg:text-[1rem] font-semibold line-clamp-2 h-8 lg:h-12  bg-A text-text-A/50 p-3"><MdError /> Failure</h2>
+                    <h2 className="flex items-center gap-1 text-xs lg:text-[1rem] font-semibold line-clamp-2 h-8 lg:h-12  bg-base-300 text-base-content/50 p-3"><MdError /> Failure</h2>
                     {/* price */}
-                    <div className="flex items-center gap-3 mt-2 text-xs lg:text-[1rem]  bg-A">
+                    <div className="flex items-center gap-3 mt-2 text-xs lg:text-[1rem]  bg-base-300">
                         <span className="invisible">$</span>
                     </div>
                     {/* rate */}
-                    <div className="h-4 w-1/2 my-2 bg-A ">
+                    <div className="h-4 w-1/2 my-2 bg-base-300 ">
                     </div>
                 </div>
             </div>

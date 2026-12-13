@@ -8,7 +8,6 @@ export default function useMe() {
         queryFn: ({ signal }) => authApi.me(signal),
         staleTime: 1000 * 60 * 5,
         refetchOnWindowFocus: false,
-        refetchInterval: 1000 * 60 * 15,
-        retry: 0
+        retry: 0,
     })
 }

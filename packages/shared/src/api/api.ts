@@ -24,7 +24,7 @@ export const createFetchApi = (baseUrl: string) => {
                 ? await res.json()
                 : null
             if (!res.ok) {
-                throw new HttpError(data?.message ?? `Failed with ${res.status} status`, res.status, data?.error?.code ?? `HTTP_ERROR_${res.status}`)
+                throw new HttpError(data?.message ?? `Failed with ${res.status} status`, res.status, data?.code ?? `HTTP_ERROR_${res.status}`)
             }
             return { data: data as T | null }
         } catch (error) {

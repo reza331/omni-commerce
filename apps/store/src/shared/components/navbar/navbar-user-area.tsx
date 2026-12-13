@@ -2,10 +2,11 @@
 import { authApi } from "@/features/auth/services/auth.service"
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { toast } from "sonner"
 import Link from "next/link"
 import { authSignalKey } from "@/features/auth/components/auth-sync"
 import useMe from "@/features/auth/hooks/use-me"
+import { toast } from "sonner"
+import { isNormalizedError } from "@repo/shared"
 
 export default function NavbarUserArea() {
 
@@ -18,12 +19,19 @@ export default function NavbarUserArea() {
         setIsLogoutLoading(true)
         try {
             await authApi.logout()
-            queryClient.setQueryData(['me'], { data: null })
+            await queryClient.cancelQueries({ queryKey: ['me'] })
+            await queryClient.setQueryData(['me'], { data: null })
             localStorage.setItem(authSignalKey, crypto.randomUUID())
         } catch (error) {
+            if (isNormalizedError(error) && error.status === 401) {
+                await queryClient.cancelQueries({ queryKey: ['me'] })
+                await queryClient.setQueryData(['me'], { data: null })
+                localStorage.setItem(authSignalKey, crypto.randomUUID())
+                return
+            }
             toast.custom(() => (
-                <div className="alert alert-soft alert-error">
-                    Something went wrong , try again
+                <div className="alert alert-error alert-soft text-xs">
+                    Something went wrong , try again or refresh the page
                 </div>
             ))
         } finally {
@@ -31,13 +39,12 @@ export default function NavbarUserArea() {
         }
     }
 
-    if (isLoading) return <div className="loading loading-dots loading-xs"></div>
-
     return (
         <div>
-            {!data?.data?.data && <Link href={'/login'} className="btn-md text-xs btn btn-ghost rounded-2xl">Login</Link>}
+            {isLoading && <div className="loading loading-dots loading-xs"></div>}
+            {(!isLoading && !data?.data?.data) && <Link href={'/login'} className="btn-md text-xs btn btn-ghost rounded-2xl">Login</Link>}
             {
-                data?.data?.data &&
+                (!isLoading && data?.data?.data) &&
                 <div className="flex items-center gap-1">
                     <div className="bg-base-300 size-10 flex items-center justify-center rounded-full btn btn-ghost">
                         {data.data.data.email.slice(0, 2).toUpperCase()}

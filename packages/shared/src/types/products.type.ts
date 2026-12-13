@@ -35,4 +35,12 @@ export interface ProductsResponse {
     }
 }
 
+export interface Category {
+    id: string
+    name: string,
+    parentId: null | string
+}
 
+export interface CategoriesResponse {
+    data: Category[]
+}
