@@ -63,10 +63,12 @@ function Content({ data, initialParams }: ProductsContainerProps) {
             }
             {
                 queryData?.pages[0]?.data.items.length === 0 &&
-                <div className="size-full flex justify-center items-center flex-col h-[70dvh] text-base-content/50">
-                    <div className="flex items-center font-semibold">
-                        <BsFillBoxSeamFill className="size-9 me-3" />
-                        No product found
+                <div className="size-full h-[70dvh] text-base-content/50 py-3 px-4">
+                    <div className="size-full flex justify-center items-center flex-col border-2 border-dashed rounded-3xl">
+                        <div className="flex items-center font-semibold">
+                            <BsFillBoxSeamFill className="size-9 me-3" />
+                            No product found
+                        </div>
                     </div>
                 </div>
             }

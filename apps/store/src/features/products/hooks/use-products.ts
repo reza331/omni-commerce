@@ -14,7 +14,7 @@ export default function useProducts(serverParams?: string, params?: string, serv
         },
         initialPageParam: 0,
         getNextPageParam: (lastPage) => lastPage?.data.nextCursor,
-        staleTime: 60 * 1000,
+        staleTime: 60 * 15 * 1000,
         initialData: (hasInitialParams && serverData) ? { pages: [serverData], pageParams: [0] } : undefined,
         retry: 0
     })

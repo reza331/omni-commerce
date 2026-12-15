@@ -1,12 +1,12 @@
 import { api } from "@/api/api"
-import { CategoriesResponse, ProductsResponse } from "@repo/shared"
+import { CategoriesResponse, ProductResponse, ProductsResponse } from "@repo/shared"
 
 export const productsApi = {
     getAll: (queryParams?: string, signal?: AbortSignal) => {
         return api<ProductsResponse>(`/proxy/products${queryParams ? '?' : ''}${queryParams}`, { signal })
     },
-    getOneByID: () => {
-
+    getOneByID: (productID: string, signal?: AbortSignal) => {
+        return api<ProductResponse>(`/proxy/products/${productID}`, { signal })
     }
 }
 

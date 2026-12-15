@@ -10,9 +10,10 @@ export default function AuthSync({ children }: PropsWithChildren) {
     useEffect(() => {
         const handler = (e: StorageEvent) => {
             if (e.key === authSignalKey) {
-                console.log('executed');
                 qc.setQueryData(['me'], { data: null })
+                qc.setQueryData(['cart'], { data: null })
                 qc.refetchQueries({ queryKey: ['me'] })
+                qc.refetchQueries({ queryKey: ['cart'] })
             }
         }
         window.addEventListener('storage', handler)

@@ -1,8 +1,17 @@
-import { Product } from "@repo/shared"
+import useCartMutation from "@/features/cart/hooks/use-cart-mutation"
+import { Product, useMount } from "@repo/shared"
 
 const ProductCard = (props: Product) => {
 
-    const { images, price, oldPrice, name } = props
+    const { mount } = useMount()
+    const { id, images, price, name } = props
+
+    const cartMutation = useCartMutation()
+
+    const addToCart = () => {
+        if (cartMutation.isPending) return
+        cartMutation.mutate({ productId: id, quantity: 1 })
+    }
 
     return (
         <div className="relative size-full bg-base-100 text-text-A rounded-[20px] shadow-sm shadow-black/10 overflow-hidden cursor-pointer transition-transform hover:scale-[1.02]">
@@ -31,8 +40,9 @@ const ProductCard = (props: Product) => {
                 </div>
             </div>
             {/* cart button */}
-            <button className="w-full text-xs lg:text-[1rem] cursor-pointer flex justify-center bg-sky-800 text-white py-2.5">
-                Add To Cart
+            <button disabled={!mount || cartMutation.isPending} onClick={addToCart} className="w-full text-xs lg:text-sm btn btn-block ring-0 border-0 outline-0
+             bg-sky-900 text-white py-3 rounded-none disabled:bg-sky-900/50 disabled:text-white/50">
+                {cartMutation.isPending ? <span className="loading loading-dots loading-sm">_</span> : 'Add To Cart'}
             </button>
         </div>
     )

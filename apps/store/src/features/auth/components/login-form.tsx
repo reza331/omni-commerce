@@ -1,5 +1,5 @@
 'use client'
-import { AuthLogin, NormalizedError } from '@repo/shared'
+import { AuthLogin, NormalizedError, User } from '@repo/shared'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai'
@@ -13,9 +13,10 @@ export default function LoginForm() {
 
     const [visible, setVisible] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
+    const [isSuccess, setSuccess] = useState(false)
     const [isError, setIsError] = useState(false)
     const [message, setMessage] = useState('')
-    const { register, handleSubmit, formState: { errors }, reset } = useForm<AuthLogin>({
+    const { register, handleSubmit, formState: { errors } } = useForm<AuthLogin>({
         defaultValues: {
             email: 'owner@alpha.test',
             password: 'Password123!'
@@ -29,15 +30,22 @@ export default function LoginForm() {
         try {
             await authApi.login(data)
             setIsError(false)
+            setSuccess(true)
             setMessage('Logged in successfully!')
             localStorage.setItem(authSignalKey, crypto.randomUUID())
-            await qc.cancelQueries({ queryKey: ['me'] })
+            qc.removeQueries({ queryKey: ['me'] })
+            qc.removeQueries({ queryKey: ['cart'] })
             await qc.invalidateQueries({ queryKey: ['me'] })
+            await qc.invalidateQueries({ queryKey: ['cart'] })
             router.replace('/')
             router.refresh()
-            setTimeout(() => setMessage(''), 2000)
+            setTimeout(() => {
+                setMessage('')
+                setSuccess(false)
+            }, 2000)
         } catch (error) {
             const normalError = error as NormalizedError
+            setSuccess(false)
             setIsError(true)
             setMessage(normalError.message)
         } finally {
@@ -67,7 +75,7 @@ export default function LoginForm() {
             {/* password errors */}
             {errors.password && <div className='text-xs text-error -mt-2 ps-3'>{errors.password.message}</div>}
             {/* Submit */}
-            <button disabled={isLoading} className="btn btn-block rounded-2xl bg-base-300" type="submit">
+            <button disabled={isLoading || isSuccess} className="btn btn-block rounded-2xl bg-base-300" type="submit">
                 {isLoading ? <span className='loading loading-dots loading-sm mt-1' /> : 'Login'}
             </button>
             {/* messages */}

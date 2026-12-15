@@ -1,3 +1,15 @@
 import { components } from "./api";
 
-export type AddToCart = components['schemas']['CartItem']
+export type CartItem = components['schemas']['CartItem']
+
+export interface CartResponse {
+    data: {
+        id: string,
+        tenantId: string,
+        userId: string,
+        items: CartItem[],
+        couponCode: null,
+        version: 33,
+        updatedAt: string
+    }
+}
