@@ -3,3 +3,5 @@ packages:
   - "apps/admin-panel"
   - "apps/proxy"
   - "packages/*"
+minimumReleaseAgeExclude:
+  - '@tanstack/virtual-core@3.21.1'

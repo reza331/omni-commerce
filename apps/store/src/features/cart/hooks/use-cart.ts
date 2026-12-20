@@ -12,7 +12,7 @@ export default function useCart() {
         },
         retry: (failureCount, error) => {
             if (error.status === 401) return false
-            return failureCount < 3
+            return failureCount < 2
         },
         staleTime: 1000 * 60 * 10,
         refetchOnWindowFocus: false,

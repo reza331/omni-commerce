@@ -1,11 +1,12 @@
-'use client'
-
+import RequirLogin from "@/features/auth/components/require-login"
 import CartContainer from "@/features/cart/components/cart-container"
 
 export default function CartPage() {
     return (
-        <main className="pt-16">
-            <CartContainer />
-        </main>
+        <RequirLogin>
+            <main className="pt-16">
+                <CartContainer />
+            </main>
+        </RequirLogin>
     )
 }

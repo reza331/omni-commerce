@@ -1,24 +1,34 @@
+import useMe from "@/features/auth/hooks/use-me"
+import useCart from "@/features/cart/hooks/use-cart"
 import useCartMutation from "@/features/cart/hooks/use-cart-mutation"
 import { Product, useMount } from "@repo/shared"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 
+const rateStars = new Array(5).fill('')
 const ProductCard = (props: Product) => {
-
     const { mount } = useMount()
-    const { id, images, price, name } = props
-
+    const { isLoading: cartLoading, isError } = useCart()
+    const { isSuccess } = useMe()
+    const { id, images, price, name, rating } = props
+    const { data, isLoading } = useMe()
+    const router = useRouter()
     const cartMutation = useCartMutation()
-
     const addToCart = () => {
+        if (isLoading || cartLoading || isError) return
+        if (!data?.data) {
+            router.replace('/login')
+            return
+        }
         if (cartMutation.isPending) return
         cartMutation.mutate({ productId: id, quantity: 1 })
     }
-
     return (
-        <div className="relative size-full bg-base-100 text-text-A rounded-[20px] shadow-sm shadow-black/10 overflow-hidden cursor-pointer transition-transform hover:scale-[1.02]">
+        <Link href={`/products/${id}`} className="relative block size-full bg-base-100 text-text-A rounded-[20px] shadow-sm shadow-black/10 overflow-hidden cursor-pointer transition-transform hover:scale-[1.02]">
             {/* info + image */}
             <div className="p-1">
                 <div className="w-full h-25 lg:h-45 p-2 bg-base-200 rounded-2xl">
-                    <img className="size-full object-contain" src={`${process.env.NEXT_PUBLIC_BASE_PIC}${images[0]}`} alt="" />
+                    <img loading="lazy" className="size-full object-contain" src={`${process.env.NEXT_PUBLIC_BASE_PIC}${images[0]}`} alt="" />
                 </div>
                 <div className="w-full p-2">
                     {/* title */}
@@ -31,21 +41,24 @@ const ProductCard = (props: Product) => {
                     }
                     {/* rate */}
                     <div className="rating rating-xs my-2">
-                        <div className="mask mask-star bg-orange-400" aria-label="1 star"></div>
-                        <div className="mask mask-star bg-orange-400" aria-label="2 star"></div>
-                        <div className="mask mask-star bg-orange-400" aria-label="3 star" ></div>
-                        <div className="mask mask-star bg-orange-400" aria-label="4 star" aria-current="true" ></div>
-                        <div className="mask mask-star bg-orange-400" aria-label="5 star"></div>
+                        {rateStars.map((_, index) =>
+                            <div key={index} className="mask mask-star  bg-orange-400" aria-current={Math.floor(rating) === index + 1} aria-label={`${index + 1} star`}></div>
+                        )}
                     </div>
                 </div>
             </div>
             {/* cart button */}
-            <button disabled={!mount || cartMutation.isPending} onClick={addToCart} className="w-full text-xs lg:text-sm btn btn-block ring-0 border-0 outline-0
-             bg-sky-900 text-white py-3 rounded-none disabled:bg-sky-900/50 disabled:text-white/50">
-                {cartMutation.isPending ? <span className="loading loading-dots loading-sm">_</span> : 'Add To Cart'}
-            </button>
-        </div>
+            <div onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+            }}>
+                <button disabled={!mount || cartLoading || cartMutation.isPending} onClick={() => addToCart()} className={`w-full text-xs lg:text-sm btn btn-block ring-0 border-0 outline-0
+           ${(isError && isSuccess) ? `bg-rose-800 text-white/50` : `bg-sky-900 text-white`}   py-3 rounded-none disabled:bg-sky-900/50 disabled:text-white/50`}>
+                    {cartMutation.isPending || cartLoading ? <span className="loading loading-dots loading-sm">_</span> : <span className={`${isError && isSuccess ? 'hidden' : ''}`}>Add To Cart</span>}
+                    {(isError && isSuccess) && <span className="text-sm">Failed get user's cart!</span>}
+                </button>
+            </div>
+        </Link>
     )
 }
-
 export default ProductCard

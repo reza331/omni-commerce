@@ -1,5 +1,5 @@
-import { authSignalKey } from '@/features/auth/components/auth-sync'
-import { CartItem, isNormalizedError } from '@repo/shared'
+import { authSignalKey, cartSignalKey } from '@/features/auth/components/auth-sync'
+import { CartItem, isNormalizedError, ProductResponse } from '@repo/shared'
 import { createElement, useState } from 'react'
 import { toast } from 'sonner'
 import { cartApi } from '../services/cart.service'
@@ -8,17 +8,18 @@ import { useRouter } from 'next/navigation'
 import ErrorToast from '@/shared/components/toasts/error-toast'
 import useCartUpdate from './use-cart-update'
 
-export default function useCartItemLogic(cartItem: CartItem) {
+export default function useCartItemLogic(cartItem: CartItem, data: ProductResponse | null | undefined) {
   const [deleteLoading, setDeleteLoading] = useState(false)
   const qc = useQueryClient()
   const router = useRouter()
-  const { updateQuantity } = useCartUpdate()
+  const cartUpdateMutation = useCartUpdate()
   const deleteHandler = async () => {
     if (deleteLoading) return
     try {
       setDeleteLoading(true)
       await cartApi.removeFromCart(cartItem.productId)
       await qc.invalidateQueries({ queryKey: ['cart'] })
+      localStorage.setItem(cartSignalKey, crypto.randomUUID())
     } catch (error) {
       const isNormal = isNormalizedError(error)
       if (isNormal) {
@@ -41,11 +42,17 @@ export default function useCartItemLogic(cartItem: CartItem) {
       setDeleteLoading(false)
     }
   }
+  const directChange = (productId: string, quantity: number) => {
+    if (cartUpdateMutation.isPending) return
+    cartUpdateMutation.mutate({ productId, quantity })
+  }
   const increaseItem = () => {
-    updateQuantity({ productId: cartItem.productId, quantity: cartItem.quantity + 1 })
+    if (cartUpdateMutation.isPending || cartItem.quantity === data?.data.available) return
+    cartUpdateMutation.mutate({ productId: cartItem.productId, quantity: cartItem.quantity + 1 })
   }
   const decreaseItem = () => {
-    updateQuantity({ productId: cartItem.productId, quantity: cartItem.quantity - 1 })
+    if (cartUpdateMutation.isPending || cartItem.quantity === 1) return
+    cartUpdateMutation.mutate({ productId: cartItem.productId, quantity: cartItem.quantity - 1 })
   }
-  return { deleteLoading, deleteHandler, increaseItem, decreaseItem }
+  return { directChange, deleteLoading, deleteHandler, increaseItem, decreaseItem, isPending: cartUpdateMutation.isPending }
 }

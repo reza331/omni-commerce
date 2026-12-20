@@ -6,19 +6,28 @@ import ErrorToast from '../../../shared/components/toasts/error-toast'
 import { createElement } from 'react'
 import { productsApi } from '@/features/products/services/product.service'
 import useCart from './use-cart'
+import { cartSignalKey } from '@/features/auth/components/auth-sync'
+import NormalToast from '@/shared/components/toasts/normal-toast'
 
 export default function useCartMutation() {
-    const { data } = useCart()
+    const { data, isError , isLoading , isLoadingError } = useCart()
     const qc = useQueryClient()
     return useMutation({
         mutationKey: ['cart', 'add'],
         mutationFn: async (item: CartItem) => {
+            if (isError || isLoading || isLoadingError) throw new Error('CART_FAILED')
             const product = (await productsApi.getOneByID(item.productId)).data?.data
             const targetCurrentQuantity = data?.data.items.find(i => i.productId === item.productId)?.quantity
             const nextQuantity = (targetCurrentQuantity ?? 0) + item.quantity
             if (!product) throw new Error('FAILURE')
             if (nextQuantity > product.available || product.available < 1) throw new Error('OUT_OF_STOCK')
             return cartApi.addToCart(item)
+        },
+        onSuccess: () => {
+            localStorage.setItem(cartSignalKey, crypto.randomUUID())
+            if (qc.isMutating({ mutationKey: ['cart'] }) === 1) {
+                toast.custom(() => createElement(NormalToast, { message: 'Item added successfully!' }))
+            }
         },
         onMutate: async (variables) => {
             await qc.cancelQueries({ queryKey: ['cart'] })
@@ -63,6 +72,10 @@ export default function useCartMutation() {
             if (error instanceof Error) {
                 if (error.message === 'FAILURE') {
                     toast.custom(() => createElement(ErrorToast, { message: 'Failed to get product detail!' }))
+                    return
+                }
+                if (error.message === 'CART_FAILED') {
+                    toast.custom(() => createElement(ErrorToast, { message: `Failed to get current user's cart!` }))
                     return
                 }
                 if (error.message === 'OUT_OF_STOCK') {

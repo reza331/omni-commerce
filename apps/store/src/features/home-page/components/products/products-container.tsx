@@ -1,7 +1,6 @@
 'use client'
 import useProducts from "@/features/products/hooks/use-products"
 import ProductCard from "@/shared/components/cards/product-card"
-import useScrollPaginationLogic from "../../hooks/use-scroll-pagination-logic"
 import LoadingProductsSkeletons from "../loading/loading-products-skeletons"
 import FailSkeleton from "../error/fail-skeleton"
 import { isNormalizedError, ProductsResponse } from "@repo/shared"
@@ -10,6 +9,7 @@ import { IoMdRefresh } from "react-icons/io"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
 import { BsFillBoxSeamFill } from "react-icons/bs"
+import { GridComponents, VirtuosoGrid } from "react-virtuoso"
 
 interface ProductsContainerProps {
     data: ProductsResponse | null
@@ -28,20 +28,29 @@ function Content({ data, initialParams }: ProductsContainerProps) {
     const searchParams = useSearchParams()
     const params = `limit=60${searchParams.toString() ? `&${searchParams.toString()}` : ''}`
     const { data: queryData, isFetchingNextPage, isFetchNextPageError, isLoading, isError, hasNextPage, fetchNextPage, error, refetch } = useProducts(initialParams, params, data)
-    const { triggerElem } = useScrollPaginationLogic(isLoading, queryData, hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage)
+    const products = queryData?.pages.flatMap(p => p?.data.items ?? []) ?? []
+    const handleEndReached = () => {
+        if (hasNextPage && !isFetchingNextPage && !isFetchNextPageError) {
+            fetchNextPage()
+        }
+    }
     return (
         <>
             {isLoading && <LoadingProductsSkeletons />}
             {isError && <FailSkeleton error={isNormalizedError(error) ? error : null} refetch={refetch} />}
             {queryData &&
-                <div className="container mx-auto px-5">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-5 mt-5">
-                        {queryData?.pages.map(p =>
-                            p && p.data.items.map(i =>
-                                <ProductCard key={i.id} {...i} />
-                            )
+                <div className="container mx-auto px-5 pb-5">
+                    <VirtuosoGrid
+                        useWindowScroll
+                        totalCount={products.length}
+                        overscan={200}
+                        listClassName="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-5 mt-5"
+                        itemContent={(index) => (
+                            <ProductCard {...products[index]} />
                         )}
-                    </div>
+                        computeItemKey={(index) => products[index].id}
+                        endReached={handleEndReached}
+                    />
                     {/* loading spinner next Page */}
                     {(isFetchingNextPage) &&
                         <div className="bg-base-100 my-5 p-3 rounded-2xl flex items-center gap-2 justify-center text-xs">
@@ -57,9 +66,7 @@ function Content({ data, initialParams }: ProductsContainerProps) {
                                 <span className="text-xs">Retry</span>
                             </button>
                         </div>}
-                    {/* nextPage trigger */}
-                    <div ref={triggerElem} className="h-3" />
-                </div>
+                </div >
             }
             {
                 queryData?.pages[0]?.data.items.length === 0 &&

@@ -13,17 +13,17 @@ export default function CategoryList({ serverData }: { serverData: CategoriesRes
     const handleCategoryClick = (id: string) => {
         const params = new URLSearchParams(searchParams.toString())
         params.set('categoryId', id)
-        if(id === categoryId) params.delete('categoryId')
+        if (id === categoryId) params.delete('categoryId')
         const query = params.toString()
         window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname)
     }
     return (
         <div>
-            {isLoading && <div className="m-3 lo ading loading-spinner loading-xs"></div>}
+            {isLoading && <div className="m-3 loading loading-spinner loading-xs"></div>}
             {isError && <div className="text-xs text-error flex items-center gap-1">
                 <BiErrorCircle />
                 Failure
-                <button onClick={() => refetch} className="block ms-4 mt-1 cursor-pointer">
+                <button onClick={() => refetch()} className="block ms-4 mt-1 cursor-pointer">
                     <IoMdRefresh />
                 </button>
             </div>}

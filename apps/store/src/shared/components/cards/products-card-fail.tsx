@@ -12,7 +12,7 @@ export default function ProductsCardFail() {
                 </div>
                 <div className="w-full p-2">
                     {/* title */}
-                    <h2 className="flex items-center gap-1 text-xs lg:text-[1rem] font-semibold line-clamp-2 h-8 lg:h-12  bg-base-300 text-base-content/50 p-3"><MdError /> Failure</h2>
+                    <h2 className="flex items-center gap-1 text-xs lg:text-[1rem] font-semibold line-clamp-2 h-8 lg:h-12  bg-base-300 text-base-content/50 p-3"><MdError /> No Content!</h2>
                     {/* price */}
                     <div className="flex items-center gap-3 mt-2 text-xs lg:text-[1rem]  bg-base-300">
                         <span className="invisible">$</span>

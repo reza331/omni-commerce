@@ -28,10 +28,8 @@ export default function NavbarUserArea() {
         } catch (error) {
             if (isNormalizedError(error) && error.status === 401) {
                 await queryClient.cancelQueries({ queryKey: ['me'] })
-                queryClient.removeQueries({ queryKey: ['me'] })
                 await queryClient.setQueryData(['me'], { data: null })
                 await queryClient.cancelQueries({ queryKey: ['cart'] })
-                // queryClient.removeQueries({ queryKey: ['cart'] })
                 await queryClient.setQueryData(['cart'], { data: null })
                 localStorage.setItem(authSignalKey, crypto.randomUUID())
                 return
