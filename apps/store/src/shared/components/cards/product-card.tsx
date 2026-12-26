@@ -9,17 +9,17 @@ const rateStars = new Array(5).fill('')
 const ProductCard = (props: Product) => {
     const { mount } = useMount()
     const { isLoading: cartLoading, isError } = useCart()
-    const { isSuccess } = useMe()
     const { id, images, price, name, rating } = props
-    const { data, isLoading } = useMe()
+    const { data, isLoading, isSuccess } = useMe()
     const router = useRouter()
     const cartMutation = useCartMutation()
     const addToCart = () => {
-        if (isLoading || cartLoading || isError) return
+        if (isLoading) return
         if (!data?.data) {
             router.replace('/login')
             return
         }
+        if (cartLoading || isError) return
         if (cartMutation.isPending) return
         cartMutation.mutate({ productId: id, quantity: 1 })
     }

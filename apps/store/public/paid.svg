@@ -1,0 +1,25 @@
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="110" cy="110" r="94"
+        fill="none" stroke="#16a34a" stroke-width="5" />
+    <circle cx="110" cy="110" r="84"
+        fill="none" stroke="#16a34a" stroke-width="2"
+        stroke-dasharray="5 4" />
+
+    <text x="110" y="91" text-anchor="middle"
+        font-size="17" font-weight="700"
+        letter-spacing="4" fill="#16a34a">PAYMENT
+    </text>
+
+    <path d="M55 105 H165 M55 145 H165"
+        stroke="#16a34a" stroke-width="2" />
+
+    <text x="110" y="137" text-anchor="middle"
+        font-size="35" font-weight="900"
+        letter-spacing="2" fill="#16a34a">PAID
+    </text>
+
+    <text x="110" y="165" text-anchor="middle"
+        font-size="10" font-weight="600"
+        letter-spacing="3" fill="#16a34a">CONFIRMED
+    </text>
+</svg>

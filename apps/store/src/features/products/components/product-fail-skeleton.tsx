@@ -71,12 +71,12 @@ export default function ProductFailedSkeleton({ error, refetch }: {
                             </div>
                             {
                                 error?.status === 404 ? (
-                                    <button onClick={() => router.replace('/')} className="btn btn-sm bg-transparent ring-0 border-0">
+                                    <button onClick={() => router.replace('/')} className="btn text-white btn-sm bg-transparent ring-0 border-0">
                                         <BiArrowBack className="size-5" />
                                         Back Home
                                     </button>
                                 ) : (
-                                    <button onClick={() => refetch()} className="btn btn-sm bg-transparent ring-0 border-0">
+                                    <button onClick={() => refetch()} className="btn btn-sm text-white bg-transparent ring-0 border-0">
                                         <IoMdRefresh className="size-5" />
                                         Retry
                                     </button>

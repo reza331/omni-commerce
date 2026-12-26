@@ -9,7 +9,7 @@ export interface CartResponse {
         userId: string,
         items: CartItem[],
         couponCode: null,
-        version: 33,
+        version: number,
         updatedAt: string
     }
 }

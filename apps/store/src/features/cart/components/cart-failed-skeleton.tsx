@@ -37,7 +37,7 @@ export default function CartFailedSkeleton({ error, refetch }: {
     refetch: () => Promise<QueryObserverResult<CartResponse | null, NormalizedError>>
 }) {
     return (
-        <div className="flex flex-col gap-4 relative">
+        <div className="flex flex-col gap-4 relative h-[calc(100dvh-180px)] overflow-hidden">
             {cardArray.map((_, index) =>
                 <CartFailedItem key={index} />
             )}

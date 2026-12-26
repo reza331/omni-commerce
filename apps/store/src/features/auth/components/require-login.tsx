@@ -1,11 +1,11 @@
 'use client'
-import { PropsWithChildren, useEffect } from "react"
+import { JSX, PropsWithChildren, ReactElement, ReactNode, useEffect } from "react"
 import useMe from "../hooks/use-me"
 import { useRouter } from "next/navigation"
 
 
-export default function RequireLogin({ children }: PropsWithChildren) {
-  const { data, isLoading, error } = useMe()
+export default function RequireLogin({ children, loadingElem: LoadingElem }: { children?: ReactNode, loadingElem: JSX.Element }) {
+  const { data, isLoading } = useMe()
   const router = useRouter()
   const isAuthenticated = !!data?.data?.data
   useEffect(() => {
@@ -13,6 +13,6 @@ export default function RequireLogin({ children }: PropsWithChildren) {
       router.replace('/login')
     }
   }, [isLoading, isAuthenticated, router])
-  if (isLoading || !isAuthenticated) return null
+  if (!isAuthenticated || isLoading) return LoadingElem
   return children
 }

@@ -8,6 +8,7 @@ import { authApi } from '../services/auth.service'
 import { authSignalKey } from './auth-sync'
 import { useRouter } from 'next/navigation'
 import { useQueryClient } from '@tanstack/react-query'
+import useGetUserData from '../hooks/use-get-user-data'
 
 export default function LoginForm() {
 
@@ -16,9 +17,10 @@ export default function LoginForm() {
     const [isSuccess, setSuccess] = useState(false)
     const [isError, setIsError] = useState(false)
     const [message, setMessage] = useState('')
+    const { getData } = useGetUserData()
     const { register, handleSubmit, formState: { errors } } = useForm<AuthLogin>({
         defaultValues: {
-            email: 'owner@alpha.test',
+            email: 'customer@alpha.test',
             password: 'Password123!'
         }
     })
@@ -33,10 +35,7 @@ export default function LoginForm() {
             setSuccess(true)
             setMessage('Logged in successfully!')
             localStorage.setItem(authSignalKey, crypto.randomUUID())
-            qc.removeQueries({ queryKey: ['me'] })
-            qc.removeQueries({ queryKey: ['cart'] })
-            await qc.invalidateQueries({ queryKey: ['me'] })
-            await qc.invalidateQueries({ queryKey: ['cart'] })
+            await getData()
             router.replace('/')
             router.refresh()
             setTimeout(() => {

@@ -7,16 +7,20 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import ErrorToast from '@/shared/components/toasts/error-toast'
 import useCartUpdate from './use-cart-update'
+import { useIsDeletingActions } from '../stores/deleting-store'
 
 export default function useCartItemLogic(cartItem: CartItem, data: ProductResponse | null | undefined) {
   const [deleteLoading, setDeleteLoading] = useState(false)
   const qc = useQueryClient()
   const router = useRouter()
   const cartUpdateMutation = useCartUpdate()
+  const { setDeleting } = useIsDeletingActions()
+  // 
   const deleteHandler = async () => {
     if (deleteLoading) return
     try {
       setDeleteLoading(true)
+      setDeleting(true)
       await cartApi.removeFromCart(cartItem.productId)
       await qc.invalidateQueries({ queryKey: ['cart'] })
       localStorage.setItem(cartSignalKey, crypto.randomUUID())
@@ -40,16 +44,20 @@ export default function useCartItemLogic(cartItem: CartItem, data: ProductRespon
       }
     } finally {
       setDeleteLoading(false)
+      setDeleting(false)
     }
   }
+  // 
   const directChange = (productId: string, quantity: number) => {
     if (cartUpdateMutation.isPending) return
     cartUpdateMutation.mutate({ productId, quantity })
   }
+  // 
   const increaseItem = () => {
     if (cartUpdateMutation.isPending || cartItem.quantity === data?.data.available) return
     cartUpdateMutation.mutate({ productId: cartItem.productId, quantity: cartItem.quantity + 1 })
   }
+  // 
   const decreaseItem = () => {
     if (cartUpdateMutation.isPending || cartItem.quantity === 1) return
     cartUpdateMutation.mutate({ productId: cartItem.productId, quantity: cartItem.quantity - 1 })

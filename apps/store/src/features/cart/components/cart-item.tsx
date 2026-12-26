@@ -3,7 +3,7 @@ import { CartItem } from "@repo/shared";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 import { FaTrashAlt } from "react-icons/fa";
 import useCartItemLogic from "../hooks/use-cart-item-logic";
-import { useQueryClient } from "@tanstack/react-query";
+import { useIsMutating, useQueryClient } from "@tanstack/react-query";
 import CartDirectUpdateForm from "./cart-direct-update-form";
 import Link from "next/link";
 import CartItemSkeleton from "./cart-item-skeleton";
@@ -12,6 +12,7 @@ export default function CartItemCard({ cartItem }: { cartItem: CartItem }) {
     const qc = useQueryClient()
     const { data, isLoading } = useProduct(cartItem.productId)
     const { deleteHandler, deleteLoading, increaseItem, decreaseItem, isPending, directChange } = useCartItemLogic(cartItem, data)
+    const isMutating = useIsMutating({ mutationKey: ['cart', 'update'] })
     return (
         <>
             {
@@ -35,7 +36,7 @@ export default function CartItemCard({ cartItem }: { cartItem: CartItem }) {
                     {/* end */}
                     <div className="flex items-center gap-3">
                         {/* sync message */}
-                        {(isPending || !!qc.isFetching({ queryKey: ['cart'] })) && !deleteLoading &&
+                        {isPending && !deleteLoading &&
                             <div className="flex items-center gap-1 text-base-content/70">
                                 <div className="loading loading-spinner loading-xs"></div>
                                 <div className="text-xs">updating ...</div>
@@ -43,9 +44,9 @@ export default function CartItemCard({ cartItem }: { cartItem: CartItem }) {
                         }
                         {/* counter */}
                         <div className="bg-base-300 rounded-full p-1 flex items-center justify-center gap-1 select-none">
-                            <button onClick={decreaseItem} disabled={cartItem.quantity === 1} className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlineMinus /></button>
+                            <button onClick={decreaseItem} disabled={cartItem.quantity === 1 || isPending || !!isMutating || !!qc.isFetching({ queryKey: ['cart'] })} className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlineMinus /></button>
                             <div className="w-10 text-center text-sm">{cartItem.quantity}</div>
-                            <button onClick={increaseItem} disabled={cartItem.quantity === data.data.available} className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlinePlus /></button>
+                            <button onClick={increaseItem} disabled={cartItem.quantity === data.data.available || isPending || !!isMutating || !!qc.isFetching({ queryKey: ['cart'] })} className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlinePlus /></button>
                             <CartDirectUpdateForm directChange={directChange} data={data} cartItem={cartItem} />
                         </div>
                         {/* delete btn */}

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+    <g transform="rotate(-12 100 55)">
+        <rect x="15" y="23" width="170" height="64"
+            rx="8" fill="none" stroke="#dc2626" stroke-width="3" />
+        <text x="100" y="66"
+            text-anchor="middle"
+            fill="#dc2626"
+            font-size="29"
+            font-weight="900"
+            letter-spacing="1">UNPAID
+        </text>
+    </g>
+</svg>

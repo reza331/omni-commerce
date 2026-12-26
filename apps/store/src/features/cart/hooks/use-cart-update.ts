@@ -15,7 +15,6 @@ export default function useCartUpdate() {
             localStorage.setItem(cartSignalKey, crypto.randomUUID())
         },
         onError: () => {
-            qc.invalidateQueries({ queryKey: ['cart'] });
             toast.custom(() => createElement(ErrorToast, { message: 'Something went wrong try again' }))
             return
         },

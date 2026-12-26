@@ -1,0 +1,13 @@
+<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+    <g transform="rotate(-12 100 55)">
+        <rect x="25" y="23" width="150" height="64"
+            rx="8" fill="none" stroke="#16a34a" stroke-width="3" />
+        <text x="100" y="66"
+            text-anchor="middle"
+            fill="#16a34a"
+            font-size="37"
+            font-weight="900"
+            letter-spacing="2">PAID
+        </text>
+    </g>
+</svg>

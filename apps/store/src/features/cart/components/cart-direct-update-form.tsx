@@ -1,4 +1,5 @@
-import { CartItem, ProductResponse } from '@repo/shared';
+import { CartItem, ProductResponse, useMount } from '@repo/shared';
+import { useIsFetching, useIsMutating } from '@tanstack/react-query';
 import { useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { AiOutlinePlus } from 'react-icons/ai'
@@ -28,7 +29,9 @@ export default function CartDirectUpdateForm(
             message: 'Quantity cannot be higher than available stock'
         }
     })
-
+    const isMutating = useIsMutating({ mutationKey: ['cart', 'update'] })
+    const isFetching = useIsFetching({ queryKey: ['cart'] })
+    const { mount } = useMount()
     return (
         <>
             <div className="dropdown dropdown-end">
@@ -48,8 +51,9 @@ export default function CartDirectUpdateForm(
                                 max={data.data.available}
                                 defaultValue={1} className="input input-xs w-full outline-0 border-0 ring-0"
                                 placeholder="Qauntity"
+                                disabled={!mount || !!isMutating || !!isFetching}
                                 type="number" />
-                            <button type="submit" className="flex justify-center items-center btn btn-xs btn-circle ring-0 border-0 outline-0 text-white bg-sky-800">
+                            <button disabled={!mount || !!isMutating || !!isFetching} type="submit" className="flex justify-center items-center btn btn-xs btn-circle ring-0 border-0 outline-0 text-white bg-sky-800">
                                 <AiOutlinePlus />
                             </button>
                         </div>

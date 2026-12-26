@@ -15,13 +15,13 @@ export default function FiltersArea({ children }: PropsWithChildren) {
 
 function Content({ children }: PropsWithChildren) {
     const { mount } = useMount()
-    const { search, setSearh, setIntracted , clearFilters} = useFilterLogic()
+    const { search, setSearh, setIntracted, clearFilters } = useFilterLogic()
     const changeHandler = (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
         setIntracted(true)
         setSearh(e.target.value)
     }
     return (
-        <div className="bg-base-200 shadow-inner border-b-2 border-base-content/10 fixed w-dvw z-50 top-16 h-11">
+        <div className="bg-base-200 shadow-inner border-b-2 border-base-content/10 fixed w-dvw z-50 top-15.5 md:top-16 h-11">
             <div className="container mx-auto flex items-center px-7">
                 <BiSearchAlt2 />
                 <input disabled={!mount} value={search} onChange={(e) => changeHandler(e)} className="w-full input input-ghost outline-0 bg-base-200 text-xs placeholder:text-xs p-0 ms-2" type="text" placeholder="Search product ..." />

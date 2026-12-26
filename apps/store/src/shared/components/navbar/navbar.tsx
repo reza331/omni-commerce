@@ -17,7 +17,7 @@ export default function Navbar() {
     if (pathname === '/login') return null
 
     return (
-        <header className='bg-base-100 fixed top-0 left-0 z-9999 w-dvw shadow-sm'>
+        <header className='bg-base-100 fixed top-0 left-0 z-100 w-dvw shadow-sm'>
             <nav className='container mx-auto px-5 py-3 h-16 flex items-center justify-between'>
                 {/* logo */}
                 <Link href={'/'} className='font-bold text-lg'>Omni Commerce</Link>

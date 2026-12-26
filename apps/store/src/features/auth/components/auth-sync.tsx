@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 
 export const authSignalKey = 'auth-change-signal'
 export const cartSignalKey = 'cart-change-signal'
+export const productsSignalKey = 'product-change-signal'
 
 export default function AuthSync({ children }: PropsWithChildren) {
     const qc = useQueryClient()
@@ -18,6 +19,9 @@ export default function AuthSync({ children }: PropsWithChildren) {
             }
             if (e.key === cartSignalKey) {
                 qc.refetchQueries({ queryKey: ['cart'] })
+            }
+            if (e.key === productsSignalKey) {
+                qc.refetchQueries({ queryKey: ['products'] })
             }
         }
         window.addEventListener('storage', handler)

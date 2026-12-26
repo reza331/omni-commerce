@@ -128,7 +128,7 @@ export async function OPTIONS(request: NextRequest) {
         return new Response(null, { status: 403 })
     }
     headers.set('Access-Control-Allow-Methods', 'GET , POST , PATCH , PUT , DELETE , OPTIONS')
-    headers.set('Access-Control-Allow-Headers', 'Content-Type')
+    headers.set('Access-Control-Allow-Headers', 'Content-Type,If-Match,Idempotency-Key')
     return new Response(null, {
         status: 204,
         headers

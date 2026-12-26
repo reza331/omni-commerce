@@ -8,7 +8,7 @@ export const cartApi = {
     addToCart: (item: CartItem) => {
         return api(`/proxy/cart/items`, {
             method: 'POST',
-            body: JSON.stringify(item)
+            body: JSON.stringify(item),
         })
     },
     updateCart: (item: CartItem) => {
@@ -19,7 +19,7 @@ export const cartApi = {
     },
     removeFromCart: (productID: string) => {
         return api(`/proxy/cart/items/${productID}`, {
-            method: 'DElETE'
+            method: 'DELETE'
         })
     }
 
