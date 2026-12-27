@@ -6,12 +6,14 @@ import ErrorToast from '../../../shared/components/toasts/error-toast'
 import { createElement } from 'react'
 import { productsApi } from '@/features/products/services/product.service'
 import useCart from './use-cart'
-import { cartSignalKey } from '@/features/auth/components/auth-sync'
+import { cartSignalKey, lockSignalKey } from '@/features/auth/components/sync'
 import NormalToast from '@/shared/components/toasts/normal-toast'
+import { useAuthStateActions } from '@/features/auth/stores/auth-store'
 
 export default function useCartMutation() {
-    const { data, isError , isLoading , isLoadingError } = useCart()
+    const { data, isError, isLoading, isLoadingError } = useCart()
     const qc = useQueryClient()
+    const { setLock } = useAuthStateActions()
     return useMutation({
         mutationKey: ['cart', 'add'],
         mutationFn: async (item: CartItem) => {
@@ -30,6 +32,8 @@ export default function useCartMutation() {
             }
         },
         onMutate: async (variables) => {
+            localStorage.setItem(lockSignalKey, '1')
+            setLock(true)
             await qc.cancelQueries({ queryKey: ['cart'] })
             qc.setQueryData<CartResponse>(['cart'], (oldData) => {
                 if (!oldData) return oldData
@@ -88,6 +92,8 @@ export default function useCartMutation() {
         },
         onSettled: () => {
             if (qc.isMutating({ mutationKey: ['cart'] }) === 1) {
+                localStorage.setItem(lockSignalKey, '0')
+                setLock(false)
                 qc.invalidateQueries({ queryKey: ['cart'] })
             }
         }

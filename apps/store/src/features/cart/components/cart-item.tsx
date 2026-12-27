@@ -7,12 +7,14 @@ import { useIsMutating, useQueryClient } from "@tanstack/react-query";
 import CartDirectUpdateForm from "./cart-direct-update-form";
 import Link from "next/link";
 import CartItemSkeleton from "./cart-item-skeleton";
+import { useLock } from "@/features/auth/stores/auth-store";
 
 export default function CartItemCard({ cartItem }: { cartItem: CartItem }) {
     const qc = useQueryClient()
     const { data, isLoading } = useProduct(cartItem.productId)
     const { deleteHandler, deleteLoading, increaseItem, decreaseItem, isPending, directChange } = useCartItemLogic(cartItem, data)
     const isMutating = useIsMutating({ mutationKey: ['cart', 'update'] })
+    const lock = useLock()
     return (
         <>
             {
@@ -44,13 +46,19 @@ export default function CartItemCard({ cartItem }: { cartItem: CartItem }) {
                         }
                         {/* counter */}
                         <div className="bg-base-300 rounded-full p-1 flex items-center justify-center gap-1 select-none">
-                            <button onClick={decreaseItem} disabled={cartItem.quantity === 1 || isPending || !!isMutating || !!qc.isFetching({ queryKey: ['cart'] })} className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlineMinus /></button>
+                            <button
+                                onClick={decreaseItem}
+                                disabled={lock || cartItem.quantity <= 1 || isPending || !!isMutating || !!qc.isFetching({ queryKey: ['cart'] })}
+                                className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlineMinus /></button>
                             <div className="w-10 text-center text-sm">{cartItem.quantity}</div>
-                            <button onClick={increaseItem} disabled={cartItem.quantity === data.data.available || isPending || !!isMutating || !!qc.isFetching({ queryKey: ['cart'] })} className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlinePlus /></button>
+                            <button
+                                onClick={increaseItem}
+                                disabled={lock || cartItem.quantity >= data.data.available || isPending || !!isMutating || !!qc.isFetching({ queryKey: ['cart'] })}
+                                className="btn btn-circle btn-sm bg-base-100 disabled:bg-base-100/50"><AiOutlinePlus /></button>
                             <CartDirectUpdateForm directChange={directChange} data={data} cartItem={cartItem} />
                         </div>
                         {/* delete btn */}
-                        <button disabled={deleteLoading} onClick={deleteHandler} className="btn bg-rose-800 rounded-2xl text-white disabled:bg-rose-800/50 disabled:text-white/50 btn-sm btn-circle ring-0 border-0 outline-0">
+                        <button disabled={lock || deleteLoading} onClick={deleteHandler} className="btn bg-rose-800 rounded-2xl text-white disabled:bg-rose-800/50 disabled:text-white/50 btn-sm btn-circle ring-0 border-0 outline-0">
                             {deleteLoading ? <span className="loading loading-dots loading-xs" /> : <FaTrashAlt />}
                         </button>
                     </div>

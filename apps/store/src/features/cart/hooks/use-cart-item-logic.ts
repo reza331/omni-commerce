@@ -1,4 +1,4 @@
-import { authSignalKey, cartSignalKey } from '@/features/auth/components/auth-sync'
+import { authSignalKey, cartSignalKey, lockSignalKey } from '@/features/auth/components/sync'
 import { CartItem, isNormalizedError, ProductResponse } from '@repo/shared'
 import { createElement, useState } from 'react'
 import { toast } from 'sonner'
@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import ErrorToast from '@/shared/components/toasts/error-toast'
 import useCartUpdate from './use-cart-update'
 import { useIsDeletingActions } from '../stores/deleting-store'
+import { useAuthStateActions } from '@/features/auth/stores/auth-store'
 
 export default function useCartItemLogic(cartItem: CartItem, data: ProductResponse | null | undefined) {
   const [deleteLoading, setDeleteLoading] = useState(false)
@@ -15,12 +16,15 @@ export default function useCartItemLogic(cartItem: CartItem, data: ProductRespon
   const router = useRouter()
   const cartUpdateMutation = useCartUpdate()
   const { setDeleting } = useIsDeletingActions()
+  const { setLock } = useAuthStateActions()
   // 
   const deleteHandler = async () => {
     if (deleteLoading) return
     try {
       setDeleteLoading(true)
       setDeleting(true)
+      localStorage.setItem(lockSignalKey, '1')
+      setLock(true)
       await cartApi.removeFromCart(cartItem.productId)
       await qc.invalidateQueries({ queryKey: ['cart'] })
       localStorage.setItem(cartSignalKey, crypto.randomUUID())
@@ -43,6 +47,8 @@ export default function useCartItemLogic(cartItem: CartItem, data: ProductRespon
         }
       }
     } finally {
+      localStorage.setItem(lockSignalKey, '0')
+      setLock(false)
       setDeleteLoading(false)
       setDeleting(false)
     }

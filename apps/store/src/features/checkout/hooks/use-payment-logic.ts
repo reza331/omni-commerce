@@ -14,7 +14,7 @@ export default function usePaymentLogic() {
     const router = useRouter()
     const [isPaying, setIsPaying] = useState(false)
     const { order_id } = useParams()
-    const { data, error, isLoading } = useOrder(`${order_id ?? ''}`)
+    const { data, error, isLoading, isError, refetch } = useOrder(`${order_id ?? ''}`)
     const getPaymentStorageKey = () => `payment-idempotency-${order_id}`
 
     const getIdempotencyKey = () => {
@@ -166,6 +166,5 @@ export default function usePaymentLogic() {
         }
     }, [data, error])
 
-
-    return {isLoading , data , error , isPaying , pay}
+    return { isLoading, data, error, isPaying, pay, isError, refetch }
 }

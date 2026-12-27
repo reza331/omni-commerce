@@ -1,12 +1,13 @@
 import RequireLogin from "@/features/auth/components/require-login";
 import Payment from "@/features/checkout/components/payment";
+import PaymentSkeleton from "@/features/checkout/components/payment-skeleton";
 
 export default function Page() {
   return (
-    <RequireLogin>
-      <main className="pt-16">
+    <main className="pt-16">
+      <RequireLogin loadingElem={<PaymentSkeleton />}>
         <Payment />
-      </main>
-    </RequireLogin>
+      </RequireLogin>
+    </main>
   )
 }

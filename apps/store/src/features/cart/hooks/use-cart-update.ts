@@ -4,12 +4,18 @@ import { cartApi } from "../services/cart.service";
 import { createElement } from "react";
 import { toast } from "sonner";
 import ErrorToast from "@/shared/components/toasts/error-toast";
-import { cartSignalKey } from "@/features/auth/components/auth-sync";
+import { cartSignalKey, lockSignalKey } from "@/features/auth/components/sync";
+import { useAuthStateActions } from "@/features/auth/stores/auth-store";
 
 export default function useCartUpdate() {
     const qc = useQueryClient()
+    const { setLock } = useAuthStateActions()
     return useMutation({
         mutationKey: ['cart', 'update'],
+        onMutate: () => {
+            localStorage.setItem(lockSignalKey, '1')
+            setLock(true)
+        },
         mutationFn: (item: CartItem) => cartApi.updateCart(item),
         onSuccess: () => {
             localStorage.setItem(cartSignalKey, crypto.randomUUID())
@@ -20,6 +26,8 @@ export default function useCartUpdate() {
         },
         onSettled: () => {
             if (qc.isMutating({ mutationKey: ['cart'] }) === 1) {
+                localStorage.setItem(lockSignalKey, '0')
+                setLock(false)
                 qc.invalidateQueries({ queryKey: ['cart'] })
             }
         }

@@ -3,6 +3,7 @@ import NavbarUserArea from './navbar-user-area'
 import Link from 'next/link'
 import { AiOutlineUser } from 'react-icons/ai'
 import useCart from '@/features/cart/hooks/use-cart'
+import { FaClipboardList } from 'react-icons/fa'
 
 export default function NavbarMobileDrawer() {
     const { data } = useCart()
@@ -46,9 +47,9 @@ export default function NavbarMobileDrawer() {
                                 onClick={() => {
                                     document.getElementById('my-drawer-1')?.click()
                                 }}
-                                className='flex items-center rounded-2xl' href={'#'}>
-                                <AiOutlineUser className='size-6 me-3' />
-                                Profile
+                                className='flex items-center rounded-2xl' href={'/orders'}>
+                                <FaClipboardList className='size-6 me-3' />
+                                Orders
                             </Link>
                         </li>
                     </ul>

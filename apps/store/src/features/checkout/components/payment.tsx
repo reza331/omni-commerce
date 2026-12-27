@@ -4,36 +4,17 @@ import { HiShoppingCart } from "react-icons/hi"
 import { IoWallet } from "react-icons/io5"
 import { MdLocalShipping } from "react-icons/md"
 import usePaymentLogic from "../hooks/use-payment-logic"
+import PaymentSkeleton from "./payment-skeleton"
+import PaymentError from "./payment-error"
 
 export default function Payment() {
 
-  const { isLoading, data, isPaying, pay } = usePaymentLogic()
+  const { isLoading, data, isPaying, pay, isError, refetch } = usePaymentLogic()
 
   return (
     <>
-      {
-        isLoading &&
-        <div className="h-[calc(100vh-64px)] flex items-center justify-center cursor-default">
-          <div className="w-80 p-5 rounded-2xl bg-base-100">
-            <div className="skeleton w-fit"><span className="invisible flex items-center gap-2 font-semibold"><IoWallet className="size-5" />Payment</span></div>
-            <div className="divider"></div>
-            <div className="skeleton">
-              <div className="invisible flex items-center justify-between text-xs text-base-content/60">
-                <div className="gap-2 flex items-center"><HiShoppingCart className="size-4" />Products</div>
-              </div>
-              <div className="invisible flex items-center justify-between text-xs mt-3 text-base-content/60">
-                <div className="gap-2 flex items-center"><MdLocalShipping className="size-4" />Shipping</div>
-              </div>
-              <div className="invisible flex items-center justify-between text-xs mt-3">
-                <div className="gap-2 flex items-center"><AiFillDollarCircle className="size-4" />Total</div>
-              </div>
-            </div>
-            <div className="divider"></div>
-            <div className="btn btn-block rounded-2xl ring-0 border-0 skeleton cursor-default"></div>
-          </div>
-        </div>
-      }
-
+      {isError && <PaymentError retry={refetch} />}
+      {isLoading && <PaymentSkeleton />}
       {data && <div className="h-[calc(100vh-64px)] flex items-center justify-center cursor-default">
         <div className="w-80 p-5 rounded-2xl bg-base-100">
           <h2 className="flex items-center gap-2 font-semibold"><IoWallet className="size-5" />Payment</h2>

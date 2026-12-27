@@ -4,7 +4,7 @@ import '@/styles/globals.css'
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/shared/components/navbar/navbar";
 import Providers from "./providers";
-import AuthSync from "@/features/auth/components/auth-sync";
+import Sync from "@/features/auth/components/sync";
 import { Toaster } from "sonner";
 import { headers } from "next/headers";
 import { ReactNode, Suspense } from "react";
@@ -50,7 +50,7 @@ async function Content({ children }: { children?: ReactNode }) {
       themes={['dark', 'light']}
     >
       <Providers hasAuthCookies={hasAuthCookies}>
-        <AuthSync>
+        <Sync>
           <Navbar />
           <Toaster
             position="top-left"
@@ -60,7 +60,7 @@ async function Content({ children }: { children?: ReactNode }) {
             duration={3000}
           />
           {children}
-        </AuthSync>
+        </Sync>
       </Providers>
     </ThemeProvider>
   )

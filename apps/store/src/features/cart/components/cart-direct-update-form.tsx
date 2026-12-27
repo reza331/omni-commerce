@@ -1,3 +1,4 @@
+import { useLock } from '@/features/auth/stores/auth-store';
 import { CartItem, ProductResponse, useMount } from '@repo/shared';
 import { useIsFetching, useIsMutating } from '@tanstack/react-query';
 import { useRef } from 'react';
@@ -32,6 +33,7 @@ export default function CartDirectUpdateForm(
     const isMutating = useIsMutating({ mutationKey: ['cart', 'update'] })
     const isFetching = useIsFetching({ queryKey: ['cart'] })
     const { mount } = useMount()
+    const lock = useLock()
     return (
         <>
             <div className="dropdown dropdown-end">
@@ -51,9 +53,9 @@ export default function CartDirectUpdateForm(
                                 max={data.data.available}
                                 defaultValue={1} className="input input-xs w-full outline-0 border-0 ring-0"
                                 placeholder="Qauntity"
-                                disabled={!mount || !!isMutating || !!isFetching}
+                                disabled={lock || !mount || !!isMutating || !!isFetching}
                                 type="number" />
-                            <button disabled={!mount || !!isMutating || !!isFetching} type="submit" className="flex justify-center items-center btn btn-xs btn-circle ring-0 border-0 outline-0 text-white bg-sky-800">
+                            <button disabled={lock || !mount || !!isMutating || !!isFetching} type="submit" className="flex justify-center items-center btn btn-xs btn-circle ring-0 border-0 outline-0 text-white bg-sky-800">
                                 <AiOutlinePlus />
                             </button>
                         </div>

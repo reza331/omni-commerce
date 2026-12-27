@@ -2,7 +2,7 @@
 import { authApi } from "@/features/auth/services/auth.service"
 import { useState } from "react"
 import Link from "next/link"
-import { authSignalKey } from "@/features/auth/components/auth-sync"
+import { authSignalKey } from "@/features/auth/components/sync"
 import useMe from "@/features/auth/hooks/use-me"
 import { toast } from "sonner"
 import { isNormalizedError, useMount } from "@repo/shared"
@@ -71,7 +71,7 @@ export default function NavbarUserArea() {
                             </div>
                             <div className="divider mt-1 mb-0" />
                             <ul className="menu p-0 m-0 text-xs w-full text-base-content/70">
-                                <li><Link className="w-full flex items-center gap-2" href={'/orders'}><FaClipboardList className="size-4"/> Orders</Link></li>
+                                <li><Link className="w-full flex items-center gap-2" href={'/orders'}><FaClipboardList className="size-4" /> Orders</Link></li>
                             </ul>
                         </div>
                     </div>

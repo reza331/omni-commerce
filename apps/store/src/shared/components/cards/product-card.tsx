@@ -1,4 +1,5 @@
 import useMe from "@/features/auth/hooks/use-me"
+import { useLock } from "@/features/auth/stores/auth-store"
 import useCart from "@/features/cart/hooks/use-cart"
 import useCartMutation from "@/features/cart/hooks/use-cart-mutation"
 import { Product, useMount } from "@repo/shared"
@@ -13,6 +14,7 @@ const ProductCard = (props: Product) => {
     const { data, isLoading, isSuccess } = useMe()
     const router = useRouter()
     const cartMutation = useCartMutation()
+    const lock = useLock()
     const addToCart = () => {
         if (isLoading) return
         if (!data?.data) {
@@ -52,7 +54,7 @@ const ProductCard = (props: Product) => {
                 e.preventDefault()
                 e.stopPropagation()
             }}>
-                <button disabled={!mount || cartLoading || cartMutation.isPending} onClick={() => addToCart()} className={`w-full text-xs lg:text-sm btn btn-block ring-0 border-0 outline-0
+                <button disabled={lock || !mount || cartLoading || cartMutation.isPending} onClick={() => addToCart()} className={`w-full text-xs lg:text-sm btn btn-block ring-0 border-0 outline-0
            ${(isError && isSuccess) ? `bg-rose-800 text-white/50` : `bg-sky-900 text-white`}   py-3 rounded-none disabled:bg-sky-900/50 disabled:text-white/50`}>
                     {cartMutation.isPending || cartLoading ? <span className="loading loading-dots loading-sm">_</span> : <span className={`${isError && isSuccess ? 'hidden' : ''}`}>Add To Cart</span>}
                     {(isError && isSuccess) && <span className="text-sm">Failed get user's cart!</span>}
