@@ -37,17 +37,17 @@ export default function CartCheckoutQuote({ modalRef }: {
                 </div>
                 <div className="flex items-center justify-between text-xs px-3 mt-2 text-base-content/50">
                     <span className="flex items-center gap-2">Total</span>
-                    <span>${quote?.data.subtotal.toLocaleString()}</span>
+                    <span>${quote?.data.subtotal?.toLocaleString()}</span>
                 </div>
                 <div className="divider my-2" />
                 <div className="flex items-center justify-between text-xs px-3">
                     <span className="flex items-center gap-2"><MdLocalShipping className="size-5" /> Shipping price</span>
-                    <span>${quote?.data.shipping.toLocaleString()}</span>
+                    <span>${quote?.data.shipping?.toLocaleString()}</span>
                 </div>
                 <div className="divider my-2" />
                 <div className="flex items-center justify-between text-xs px-3 mb-4">
                     <span className="flex items-center gap-2"><AiFillDollarCircle className="size-5" />Total price</span>
-                    <span>${quote?.data.total.toLocaleString()}</span>
+                    <span>${quote?.data.total?.toLocaleString()}</span>
                 </div>
                 <button onClick={() => {
                     router.push('/checkout')

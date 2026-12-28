@@ -16,3 +16,8 @@ export const formatDate = (value: string) => {
         timeZone: 'Asia/Tehran',
     }).format(new Date(value));
 };
+
+
+export const capitalize = (str: string) => {
+    return str.charAt(0).toUpperCase() + str.slice(1)
+}

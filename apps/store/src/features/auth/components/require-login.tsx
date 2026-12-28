@@ -1,7 +1,9 @@
 'use client'
-import { JSX, PropsWithChildren, ReactElement, ReactNode, useEffect } from "react"
+import { createElement, JSX, ReactNode, useEffect } from "react"
 import useMe from "../hooks/use-me"
 import { useRouter } from "next/navigation"
+import { toast } from "sonner"
+import ErrorToast from "@/shared/components/toasts/error-toast"
 
 
 export default function RequireLogin({ children, loadingElem: LoadingElem }: { children?: ReactNode, loadingElem: JSX.Element }) {
@@ -10,7 +12,8 @@ export default function RequireLogin({ children, loadingElem: LoadingElem }: { c
   const isAuthenticated = !!data?.data?.data
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.replace('/login')
+      router.replace('/')
+      toast.custom(() => createElement(ErrorToast, { message: 'This page requires login! Please login first!' }))
     }
   }, [isLoading, isAuthenticated, router])
   if (!isAuthenticated || isLoading) return LoadingElem

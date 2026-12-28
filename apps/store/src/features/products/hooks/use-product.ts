@@ -11,8 +11,10 @@ export default function useProduct(productID: string, serverData?: ProductRespon
         staleTime: 60 * 15 * 1000,
         initialData: serverData ? serverData : undefined,
         retry: (failureCount, error) => {
-            if (error.status === 404) return false
-            return failureCount < 3
+            if (error.status && (error.status >= 400 || error.status < 500)) return false
+            if (error.status && error.status >= 500) return failureCount < 3
+            if (error.code === 'NETWORK_ERROR') return failureCount < 3
+            return false
         },
     })
 }

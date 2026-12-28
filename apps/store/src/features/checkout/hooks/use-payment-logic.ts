@@ -1,7 +1,7 @@
 import useOrder from "@/features/orders/hooks/use-order"
-import { purchaseApi } from "@/features/orders/services/orders.services"
 import ErrorToast from "@/shared/components/toasts/error-toast"
 import NormalToast from "@/shared/components/toasts/normal-toast"
+import { purchaseApi } from "@/features/orders/services/orders.services"
 import { isNormalizedError } from "@repo/shared"
 import { useParams, useRouter } from "next/navigation"
 import { createElement, useEffect, useState } from "react"
@@ -54,10 +54,10 @@ export default function usePaymentLogic() {
                 return
             }
             if (status === 'pending') {
+                redirectToOrders()
                 toast.custom(() => createElement(NormalToast, {
                     message: 'Your payment is still pending!'
                 }))
-                redirectToOrders()
                 return
             }
             if (status === 'failed') {
@@ -96,21 +96,15 @@ export default function usePaymentLogic() {
                 return
             }
             if (status === 'pending') {
+                redirectToOrders()
                 toast.custom(() => createElement(NormalToast, {
                     message: 'Your payment is still pending!'
                 }))
-                redirectToOrders()
                 return
             }
             if (status === 'unknown') {
                 toast.custom(() => createElement(ErrorToast, {
                     message: 'Unknown payment status. Please try again later.'
-                }))
-                return
-            }
-            if (status === 'failed') {
-                toast.custom(() => createElement(ErrorToast, {
-                    message: 'Previous payment failed. Please verify retry availability.'
                 }))
                 return
             }

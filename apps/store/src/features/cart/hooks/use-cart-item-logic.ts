@@ -9,25 +9,18 @@ import ErrorToast from '@/shared/components/toasts/error-toast'
 import useCartUpdate from './use-cart-update'
 import { useIsDeletingActions } from '../stores/deleting-store'
 import { useAuthStateActions } from '@/features/auth/stores/auth-store'
+import useCartRemove from './use-cart-remove'
 
 export default function useCartItemLogic(cartItem: CartItem, data: ProductResponse | null | undefined) {
-  const [deleteLoading, setDeleteLoading] = useState(false)
   const qc = useQueryClient()
   const router = useRouter()
   const cartUpdateMutation = useCartUpdate()
-  const { setDeleting } = useIsDeletingActions()
-  const { setLock } = useAuthStateActions()
+  const { deleteLoading, deleteMutation } = useCartRemove()
   // 
   const deleteHandler = async () => {
-    if (deleteLoading) return
     try {
-      setDeleteLoading(true)
-      setDeleting(true)
-      localStorage.setItem(lockSignalKey, '1')
-      setLock(true)
-      await cartApi.removeFromCart(cartItem.productId)
-      await qc.invalidateQueries({ queryKey: ['cart'] })
-      localStorage.setItem(cartSignalKey, crypto.randomUUID())
+      if(deleteLoading) return
+      await deleteMutation.mutateAsync(cartItem.productId)
     } catch (error) {
       const isNormal = isNormalizedError(error)
       if (isNormal) {
@@ -46,11 +39,6 @@ export default function useCartItemLogic(cartItem: CartItem, data: ProductRespon
           toast.custom(() => createElement(ErrorToast, { message: 'Too many request! try later.' }))
         }
       }
-    } finally {
-      localStorage.setItem(lockSignalKey, '0')
-      setLock(false)
-      setDeleteLoading(false)
-      setDeleting(false)
     }
   }
   // 

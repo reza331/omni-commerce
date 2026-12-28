@@ -42,6 +42,6 @@ export default function Sync({ children }: PropsWithChildren) {
         return () => {
             window.removeEventListener('storage', handler)
         }
-    }, [])
+    }, [qc, setQuote, setLock])
     return <>{children}</>
 }

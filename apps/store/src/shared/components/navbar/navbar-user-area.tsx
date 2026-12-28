@@ -10,6 +10,7 @@ import { FaClipboardList, FaUserAlt } from "react-icons/fa"
 import useWallet from "@/features/wallet/hooks/use-wallet"
 import { IoWallet } from "react-icons/io5"
 import useClearUserData from "@/features/auth/hooks/use-clear-user-data"
+import { AiOutlineUser } from "react-icons/ai"
 
 export default function NavbarUserArea() {
 
@@ -71,6 +72,7 @@ export default function NavbarUserArea() {
                             </div>
                             <div className="divider mt-1 mb-0" />
                             <ul className="menu p-0 m-0 text-xs w-full text-base-content/70">
+                                <li><Link className="w-full flex items-center gap-2" href={'/profile'}><AiOutlineUser className="size-4" /> Profile</Link></li>
                                 <li><Link className="w-full flex items-center gap-2" href={'/orders'}><FaClipboardList className="size-4" /> Orders</Link></li>
                             </ul>
                         </div>

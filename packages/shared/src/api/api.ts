@@ -3,7 +3,7 @@ import { HttpError, NetworkError, normalizeError } from "./error"
 export const createFetchApi = (baseUrl: string) => {
     const request = async (endPoint: string, options?: RequestInit) => {
         try {
-            await new Promise(resolve => setTimeout(resolve, 1000))
+            await new Promise(resolve => setTimeout(resolve, 500))
             return await fetch(`${baseUrl}${endPoint}`, {
                 ...options,
                 credentials: 'include',

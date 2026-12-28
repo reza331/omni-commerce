@@ -8,6 +8,11 @@ export default function useOrder(orderID: string) {
         queryFn: async ({ signal }) => {
             return (await purchaseApi.getOrderByID(orderID, signal)).data
         },
-        retry: 0
+        retry: (failureCount, error) => {
+            if (error.status && (error.status >= 400 || error.status < 500)) return false
+            if (error.status && error.status >= 500) return failureCount < 3
+            if (error.code === 'NETWORK_ERROR') return failureCount < 3
+            return false
+        },
     })
 }

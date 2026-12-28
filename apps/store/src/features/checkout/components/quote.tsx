@@ -12,7 +12,7 @@ import { IoMdRefresh } from 'react-icons/io'
 import QuoteError from './quote-error'
 
 export default function Quote() {
-    const { createQuote, cartLoading, createHandler, orderLoading, quote, quoteLoading, cartFetching, quoteError } = useOrderLogic()
+    const { emptyCartError, createQuote, cartLoading, createHandler, orderLoading, quote, quoteLoading, cartFetching, quoteError } = useOrderLogic()
     const isMutatingCart = useIsMutating({ mutationKey: ['cart'] })
     const lock = useLock()
     return (
@@ -33,7 +33,7 @@ export default function Quote() {
                     </div>
                     <div className="divider my-2" />
                     <div className="overflow-y-auto h-[60%]">
-                        <div className="overflow-x-auto rounded-box border border-base-content/5 h-full">
+                        <div className="overflow-x-auto rounded-box border border-base-content/5">
                             <table className="table">
                                 {/* head */}
                                 <thead>
@@ -67,7 +67,7 @@ export default function Quote() {
                 </div>
             }
             {
-                quoteError && <QuoteError retry={createQuote} />
+                (quoteError && !emptyCartError) && <QuoteError retry={createQuote} />
             }
             {
                 orderLoading &&

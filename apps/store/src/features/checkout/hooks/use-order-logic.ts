@@ -1,7 +1,8 @@
 import { cartSignalKey, productsSignalKey } from "@/features/auth/components/sync"
+import { useLock } from "@/features/auth/stores/auth-store"
 import useCart from "@/features/cart/hooks/use-cart"
+import useCartRemove from "@/features/cart/hooks/use-cart-remove"
 import useQuotelogic from "@/features/cart/hooks/use-quote-logic"
-import { cartApi } from "@/features/cart/services/cart.service"
 import { useCartQuote } from "@/features/cart/stores/quote-store"
 import { purchaseApi } from "@/features/orders/services/orders.services"
 import ErrorToast from "@/shared/components/toasts/error-toast"
@@ -24,13 +25,16 @@ const getIdempotencyKey = () => {
 export default function useOrderLogic() {
     const quote = useCartQuote()
     const router = useRouter()
-    const { createQuote, quoteLoading, isError: quoteError } = useQuotelogic()
+    const { createQuote, quoteLoading, isError: quoteError, emptyCartError } = useQuotelogic()
     const { data: cartData, isLoading: cartLoading, isFetching: cartFetching } = useCart()
     const qc = useQueryClient()
     const [orderLoading, setOrderLoading] = useState(false)
+    const { deleteMutation } = useCartRemove()
+    const lock = useLock()
 
     const createOrder = async () => {
         try {
+            if (lock) return
             const idempotencyKey = getIdempotencyKey()
             const data = await purchaseApi.createOrder(idempotencyKey)
             await qc.invalidateQueries({ queryKey: ['products'] })
@@ -47,12 +51,11 @@ export default function useOrderLogic() {
 
     const clearCart = async () => {
         try {
+            if (lock) return
             if (cartData) {
                 await Promise.all(
-                    cartData.data.items.map(i => cartApi.removeFromCart(i.productId))
+                    cartData.data.items.map(i => deleteMutation.mutate(i.productId))
                 )
-
-                await qc.invalidateQueries({ queryKey: ['cart'] })
                 localStorage.setItem(cartSignalKey, crypto.randomUUID())
             }
         } catch (error) {
@@ -63,7 +66,7 @@ export default function useOrderLogic() {
     }
 
     const createHandler = async () => {
-        if (quoteLoading || cartLoading || orderLoading) return
+        if (quoteLoading || cartLoading || orderLoading || lock) return
         setOrderLoading(true)
         try {
             const data = await createOrder()
@@ -77,11 +80,11 @@ export default function useOrderLogic() {
     }
 
     useEffect(() => {
-        if (!quote && !quoteLoading && !quoteError) {
+        if (!lock && !quote && !quoteLoading && !quoteError) {
             createQuote()
         }
-    }, [quote, quoteLoading, quoteError])
+    }, [quote, quoteLoading, quoteError, lock])
 
-    return { createQuote, createHandler, orderLoading, cartLoading, quote, quoteLoading, cartFetching, quoteError }
+    return { createQuote, createHandler, orderLoading, cartLoading, quote, quoteLoading, cartFetching, quoteError, emptyCartError }
 
 }

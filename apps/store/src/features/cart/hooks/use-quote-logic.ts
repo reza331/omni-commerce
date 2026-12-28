@@ -11,6 +11,7 @@ export default function useQuotelogic() {
   const modalRef = useRef<HTMLDialogElement>(null)
   const [quoteLoading, setQuoteLoading] = useState(false)
   const [isError, setIsError] = useState(false)
+  const [emptyCartError, setEmptyCartError] = useState(false)
   const { setQuote } = useCartQuoteActions()
   const isDeleting = useIsDeleting()
   const router = useRouter()
@@ -26,14 +27,20 @@ export default function useQuotelogic() {
       setIsError(true)
       if (isNormalizedError(error)) {
         if (error.status === 422 && error.code === 'VALIDATION_ERROR') {
-          toast.custom(() => createElement(ErrorToast, { message: 'No item found in your cart!' }))
+          setEmptyCartError(true)
           router.replace('/')
+          toast.custom(() => createElement(ErrorToast, {
+            message: 'No item found in your cart!'
+          }))
+          setTimeout(() => {
+            setEmptyCartError(false)
+          }, 1500);
         }
       }
-      throw error
+      return
     } finally {
       setQuoteLoading(false)
     }
   }
-  return { isDeleting, createQuote, quoteLoading, modalRef, isError }
+  return { isDeleting, createQuote, quoteLoading, modalRef, isError, emptyCartError }
 }
