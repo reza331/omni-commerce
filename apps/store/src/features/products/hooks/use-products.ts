@@ -17,7 +17,7 @@ export default function useProducts(serverParams?: string, params?: string, serv
         staleTime: 60 * 15 * 1000,
         initialData: (hasInitialParams && serverData) ? { pages: [serverData], pageParams: [0] } : undefined,
         retry: (failureCount, error) => {
-            if (error.status && (error.status >= 400 || error.status < 500)) return false
+            if (error.status && (error.status >= 400 && error.status < 500)) return false
             if (error.status && error.status >= 500) return failureCount < 3
             if (error.code === 'NETWORK_ERROR') return failureCount < 3
             return false

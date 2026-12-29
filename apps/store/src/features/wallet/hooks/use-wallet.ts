@@ -11,7 +11,7 @@ export default function useWallet() {
         staleTime: 1000 * 60 * 5,
         enabled: hasAuthCookies,
         retry: (failureCount, error) => {
-            if (error.status && (error.status >= 400 || error.status < 500)) return false
+            if (error.status && (error.status >= 400 && error.status < 500)) return false
             if (error.status && error.status >= 500) return failureCount < 3
             if (error.code === 'NETWORK_ERROR') return failureCount < 3
             return false

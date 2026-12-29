@@ -102,6 +102,13 @@ export default function usePaymentLogic() {
                 }))
                 return
             }
+            if (status === 'failed') {
+                toast.custom(() => createElement(NormalToast, {
+                    message: 'Your payment is Failed!'
+                }))
+                clearPaymentKey()
+                return
+            }
             if (status === 'unknown') {
                 toast.custom(() => createElement(ErrorToast, {
                     message: 'Unknown payment status. Please try again later.'

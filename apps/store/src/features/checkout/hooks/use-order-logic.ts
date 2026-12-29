@@ -1,4 +1,4 @@
-import { cartSignalKey, productsSignalKey } from "@/features/auth/components/sync"
+import { authSignalKey, cartSignalKey, productsSignalKey } from "@/features/auth/components/sync"
 import { useLock } from "@/features/auth/stores/auth-store"
 import useCart from "@/features/cart/hooks/use-cart"
 import useCartRemove from "@/features/cart/hooks/use-cart-remove"
@@ -6,6 +6,7 @@ import useQuotelogic from "@/features/cart/hooks/use-quote-logic"
 import { useCartQuote } from "@/features/cart/stores/quote-store"
 import { purchaseApi } from "@/features/orders/services/orders.services"
 import ErrorToast from "@/shared/components/toasts/error-toast"
+import { isNormalizedError } from "@repo/shared"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { createElement, useEffect, useState } from "react"
@@ -51,14 +52,59 @@ export default function useOrderLogic() {
 
     const clearCart = async () => {
         try {
-            if (lock) return
-            if (cartData) {
-                await Promise.all(
-                    cartData.data.items.map(i => deleteMutation.mutate(i.productId))
-                )
+            if (lock || !cartData?.data.items.length) return
+
+            const results = await Promise.allSettled(
+                cartData.data.items.map(i => deleteMutation.mutateAsync(i.productId))
+            )
+
+            let hasNotFound = false
+            let hasRateLimit = false
+            let hasUnexpectedError = false
+
+            results.forEach(result => {
+                if (result.status === 'fulfilled') return
+
+                const error = result.reason
+
+                if (isNormalizedError(error)) {
+                    if (error.status === 404) {
+                        hasNotFound = true
+                        return
+                    }
+
+                    if (error.status === 429) {
+                        hasRateLimit = true
+                        return
+                    }
+                }
+
+                hasUnexpectedError = true
+            })
+
+            if (hasNotFound || results.some(r => r.status === 'fulfilled')) {
                 localStorage.setItem(cartSignalKey, crypto.randomUUID())
             }
-        } catch (error) {
+
+            if (hasNotFound) {
+                toast.custom(() => createElement(ErrorToast, {
+                    message: 'Some items were already deleted!'
+                }))
+            }
+
+            if (hasRateLimit) {
+                toast.custom(() => createElement(ErrorToast, {
+                    message: 'Too many requests! Try later.'
+                }))
+            }
+
+            if (hasUnexpectedError) {
+                toast.custom(() => createElement(ErrorToast, {
+                    message: 'Some items could not be deleted!'
+                }))
+            }
+
+        } catch {
             toast.custom(() => createElement(ErrorToast, {
                 message: 'Something went wrong while trying to clear your cart!'
             }))

@@ -11,8 +11,10 @@ export default function useMe() {
         staleTime: 1000 * 60 * 5,
         refetchOnWindowFocus: false,
         retry: (failureCount, error) => {
-            if (error.status === 401) return false
-            return failureCount < 3
+            if (error.status && (error.status >= 400 && error.status < 500)) return false
+            if (error.status && error.status >= 500) return failureCount < 3
+            if (error.code === 'NETWORK_ERROR') return failureCount < 3
+            return false
         },
         enabled: hasAuthCookies
     })
