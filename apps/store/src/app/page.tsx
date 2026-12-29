@@ -4,7 +4,7 @@ import ProductsData from "@/features/home-page/components/products/products-data
 import { Suspense } from "react";
 
 interface HomeProps {
-  searchParams: Promise<{ categoryId?: string, q?: string }>
+  searchParams: Promise<{ categoryId?: string, q?: string , sort?:string }>
 }
 
 export default function Home({ searchParams }: HomeProps) {
@@ -21,8 +21,8 @@ export default function Home({ searchParams }: HomeProps) {
 }
 
 async function WithParams({ searchParams }: HomeProps) {
-  const { categoryId, q } = await searchParams
+  const { categoryId, q , sort } = await searchParams
   return (
-    <ProductsData categoryId={categoryId} q={q} />
+    <ProductsData categoryId={categoryId} q={q} sort={sort} />
   )
 }

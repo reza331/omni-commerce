@@ -61,6 +61,7 @@ export default function usePaymentLogic() {
                 return
             }
             if (status === 'failed') {
+                clearPaymentKey()
                 toast.custom(() => createElement(ErrorToast, {
                     message: 'Payment failed. Please verify the status before retrying.'
                 }))
@@ -103,7 +104,7 @@ export default function usePaymentLogic() {
                 return
             }
             if (status === 'failed') {
-                toast.custom(() => createElement(NormalToast, {
+                toast.custom(() => createElement(ErrorToast, {
                     message: 'Your payment is Failed!'
                 }))
                 clearPaymentKey()
@@ -165,7 +166,7 @@ export default function usePaymentLogic() {
             clearPaymentKey()
             router.replace('/orders')
         }
-    }, [data, error])
+    }, [data, error, router])
 
     return { isLoading, data, error, isPaying, pay, isError, refetch }
 }

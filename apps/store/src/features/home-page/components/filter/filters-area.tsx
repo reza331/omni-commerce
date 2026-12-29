@@ -1,9 +1,10 @@
 'use client'
 import { ChangeEvent, PropsWithChildren, Suspense } from "react";
-import { BiSearchAlt2, BiSlider } from "react-icons/bi";
+import { BiSearchAlt2, BiSlider, BiSort } from "react-icons/bi";
 import useFilterLogic from "../../hooks/use-filter-logic";
 import { useMount } from "@repo/shared";
 import { CgClose } from "react-icons/cg";
+import SortingList from "./sorting-list";
 
 export default function FiltersArea({ children }: PropsWithChildren) {
     return (
@@ -30,6 +31,13 @@ function Content({ children }: PropsWithChildren) {
                     <ul tabIndex={-1} className="text-xs border-2 top-8 border-base-content/20 dropdown-content menu bg-base-100 rounded-box z-1 w-37 p-2 duration-700">
                         <div className="p-1 font-semibold mb-1">Select category</div>
                         {children}
+                    </ul>
+                </div>
+                <div className="dropdown dropdown-end">
+                    <button disabled={!mount} tabIndex={0} role="button" className="btn ring-0 border-0 outline-0 bg-transparent disabled:cursor-not-allowed"><BiSort /></button>
+                    <ul tabIndex={-1} className="text-xs border-2 top-8 border-base-content/20 dropdown-content menu bg-base-100 rounded-box z-1 w-37 p-2 duration-700">
+                        <div className="p-1 font-semibold mb-1">Select category</div>
+                        <SortingList />
                     </ul>
                 </div>
                 <button onClick={clearFilters} disabled={!mount} tabIndex={0} role="button" className="btn ring-0 border-0 outline-0 bg-transparent disabled:cursor-not-allowed"><CgClose /></button>
