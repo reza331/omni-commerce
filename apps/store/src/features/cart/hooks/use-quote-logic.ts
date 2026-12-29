@@ -6,6 +6,7 @@ import { isNormalizedError } from "@repo/shared"
 import { toast } from "sonner"
 import ErrorToast from "@/shared/components/toasts/error-toast"
 import { useRouter } from "next/navigation"
+import { error } from "console"
 
 export default function useQuotelogic() {
   const modalRef = useRef<HTMLDialogElement>(null)

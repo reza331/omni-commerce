@@ -9,7 +9,7 @@ import { IoMdRefresh } from "react-icons/io"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
 import { BsFillBoxSeamFill } from "react-icons/bs"
-import { GridComponents, VirtuosoGrid } from "react-virtuoso"
+import { VirtuosoGrid } from "react-virtuoso"
 
 interface ProductsContainerProps {
     data: ProductsResponse | null
@@ -38,7 +38,7 @@ function Content({ data, initialParams }: ProductsContainerProps) {
         <>
             {isLoading && <LoadingProductsSkeletons />}
             {isError && <FailSkeleton error={isNormalizedError(error) ? error : null} refetch={refetch} />}
-            {queryData &&
+            {queryData && queryData?.pages[0]?.data.items.length !== 0 &&
                 <div className="container mx-auto px-5 pb-5">
                     <VirtuosoGrid
                         useWindowScroll
@@ -70,7 +70,7 @@ function Content({ data, initialParams }: ProductsContainerProps) {
             }
             {
                 queryData?.pages[0]?.data.items.length === 0 &&
-                <div className="size-full h-[70dvh] text-base-content/50 py-3 px-4">
+                <div className="size-full h-[calc(100dvh-104px)] text-base-content/50 p-5">
                     <div className="size-full flex justify-center items-center flex-col border-2 border-dashed rounded-3xl">
                         <div className="flex items-center font-semibold">
                             <BsFillBoxSeamFill className="size-9 me-3" />

@@ -21,15 +21,15 @@ export default function Payment() {
           <div className="divider"></div>
           <div className="flex items-center justify-between text-xs text-base-content/60">
             <div className="gap-2 flex items-center"><HiShoppingCart className="size-4" />Products</div>
-            <div>${data?.data.subtotal.toLocaleString()}</div>
+            <div>${data?.data.subtotal?.toLocaleString()}</div>
           </div>
           <div className="flex items-center justify-between text-xs mt-3 text-base-content/60">
             <div className="gap-2 flex items-center"><MdLocalShipping className="size-4" />Shipping</div>
-            <div>${data?.data.shipping.toLocaleString()}</div>
+            <div>${data?.data.shipping?.toLocaleString()}</div>
           </div>
           <div className="flex items-center justify-between text-xs mt-3">
             <div className="gap-2 flex items-center"><AiFillDollarCircle className="size-4" />Total</div>
-            <div>${data?.data.total.toLocaleString()}</div>
+            <div>${data?.data.total?.toLocaleString()}</div>
           </div>
           <div className="divider"></div>
           <button

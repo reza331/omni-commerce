@@ -33,7 +33,11 @@ function selectMessage(error: NormalizedError | null) {
 
 export default function FailSkeleton({ error, refetch }: {
     error: NormalizedError | null,
-    refetch: () => Promise<QueryObserverResult<InfiniteData<ProductsResponse | null, unknown>, Error>>
+    refetch: () => Promise<QueryObserverResult<InfiniteData<ProductsResponse | null, unknown>, {
+        message: string
+        status?: number | undefined
+        code?: string | undefined
+    }>>
 }) {
     return (
         <div className="container mx-auto px-5 h-[calc(100dvh-112px)] overflow-hidden relative">

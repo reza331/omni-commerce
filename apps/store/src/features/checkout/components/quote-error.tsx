@@ -20,7 +20,12 @@ export default function QuoteError({ retry }: { retry: () => void }) {
             </div>
             {/* skeleton */}
             <div className="flex justify-between items-center">
-                <h2 className="font-bold flex items-center gap-2 bg-base-300"><span className='invisible'>TEXT-TEXT</span></h2>
+                <h2 className="font-bold flex items-center gap-2 bg-base-300 p-2">
+                    <span className='text-base-content/40 flex items-center gap-1'>
+                        <MdError className="size-5" />
+                        Failure!
+                    </span>
+                </h2>
             </div>
             <div className="divider my-2" />
             <div className="h-[60%] bg-base-300 rounded-2xl">

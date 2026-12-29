@@ -47,6 +47,16 @@ export default function NavbarMobileDrawer() {
                                 onClick={() => {
                                     document.getElementById('my-drawer-1')?.click()
                                 }}
+                                className='flex items-center rounded-2xl' href={'/profile'}>
+                                <AiOutlineUser className='size-6 me-3' />
+                                Profile
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                onClick={() => {
+                                    document.getElementById('my-drawer-1')?.click()
+                                }}
                                 className='flex items-center rounded-2xl' href={'/orders'}>
                                 <FaClipboardList className='size-6 me-3' />
                                 Orders

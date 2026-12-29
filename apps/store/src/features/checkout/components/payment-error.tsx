@@ -23,7 +23,7 @@ export default function PaymentError({ retry }: { retry: () => void }) {
             </div>
             {/* skeleton */}
             <div className="w-80 p-5 rounded-2xl bg-base-100">
-                <div className="bg-base-300 w-fit"><span className="invisible flex items-center gap-2 font-semibold"><IoWallet className="size-5" />Payment</span></div>
+                <div className="bg-base-300 w-fit"><span className="text-base-content/50 flex items-center gap-2 font-semibold p-1"><MdError className="size-5" />Failure</span></div>
                 <div className="divider"></div>
                 <div className="bg-base-300">
                     <div className="invisible flex items-center justify-between text-xs text-base-content/60">

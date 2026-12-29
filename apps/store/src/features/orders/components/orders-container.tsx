@@ -10,11 +10,12 @@ import { FaClipboardList } from "react-icons/fa"
 import { useRef, useState } from "react"
 import OrderDetails from "./order-details"
 import { Order } from "@repo/shared"
+import OrderErrorSkeleton from "./order-error-skeleton"
 
 export default function OrdersContainer() {
     const modalRef = useRef<HTMLDialogElement>(null)
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
-    const { data, hasNextPage, isLoading, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = useOrders('limit=60')
+    const { data, hasNextPage, isLoading, isError, isFetchingNextPage, isFetchNextPageError, fetchNextPage ,refetch , error } = useOrders('limit=60')
     const orders = data?.pages.flatMap(page => page?.data.items ?? []) ?? []
     const handleEndReached = () => {
         if (hasNextPage && !isFetchingNextPage && !isFetchNextPageError) {
@@ -24,6 +25,7 @@ export default function OrdersContainer() {
     return (
         <>
             {isLoading && <OrderLoadingSkeleton />}
+            {isError && <OrderErrorSkeleton refetch={refetch} error={error} />}
             {(data && data?.pages[0]?.data.items.length !== 0) &&
                 <div className="p-5 container mx-auto">
                     <VirtuosoGrid

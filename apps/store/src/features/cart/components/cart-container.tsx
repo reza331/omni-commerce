@@ -41,7 +41,7 @@ export default function CartContainer() {
                 }
                 {
                     (data?.data && data.data.items.length === 0) &&
-                    <div className="h-[70dvh] flex items-center justify-center text-base-content/50 font-semibold gap-3 border-2 border-dashed rounded-3xl">
+                    <div className="h-[calc(100dvh-180px)] flex items-center justify-center text-base-content/50 font-semibold gap-3 border-2 border-dashed rounded-3xl">
                         <FaShoppingCart className="size-8" />
                         Your cart is empty!
                     </div>

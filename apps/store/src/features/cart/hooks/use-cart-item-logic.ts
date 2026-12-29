@@ -1,25 +1,23 @@
-import { authSignalKey, cartSignalKey, lockSignalKey } from '@/features/auth/components/sync'
+import { authSignalKey } from '@/features/auth/components/sync'
 import { CartItem, isNormalizedError, ProductResponse } from '@repo/shared'
-import { createElement, useState } from 'react'
+import { createElement } from 'react'
 import { toast } from 'sonner'
-import { cartApi } from '../services/cart.service'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import ErrorToast from '@/shared/components/toasts/error-toast'
 import useCartUpdate from './use-cart-update'
-import { useIsDeletingActions } from '../stores/deleting-store'
-import { useAuthStateActions } from '@/features/auth/stores/auth-store'
+
 import useCartRemove from './use-cart-remove'
 
 export default function useCartItemLogic(cartItem: CartItem, data: ProductResponse | null | undefined) {
   const qc = useQueryClient()
   const router = useRouter()
-  const cartUpdateMutation = useCartUpdate()
+  const { cartUpdateMutation, isUpdating } = useCartUpdate()
   const { deleteLoading, deleteMutation } = useCartRemove()
   // 
   const deleteHandler = async () => {
     try {
-      if(deleteLoading) return
+      if (deleteLoading) return
       await deleteMutation.mutateAsync(cartItem.productId)
     } catch (error) {
       const isNormal = isNormalizedError(error)
@@ -56,5 +54,5 @@ export default function useCartItemLogic(cartItem: CartItem, data: ProductRespon
     if (cartUpdateMutation.isPending || cartItem.quantity === 1) return
     cartUpdateMutation.mutate({ productId: cartItem.productId, quantity: cartItem.quantity - 1 })
   }
-  return { directChange, deleteLoading, deleteHandler, increaseItem, decreaseItem, isPending: cartUpdateMutation.isPending }
+  return { directChange, deleteLoading, deleteHandler, increaseItem, decreaseItem, isPending: isUpdating }
 }
