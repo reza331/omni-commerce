@@ -7,7 +7,6 @@ import { emailRegisterOptions, passwordRegisterOptions } from '../validate/input
 import { authApi } from '../services/auth.service'
 import { authSignalKey } from './sync'
 import { useRouter } from 'next/navigation'
-import { useQueryClient } from '@tanstack/react-query'
 import useGetUserData from '../hooks/use-get-user-data'
 
 export default function LoginForm() {
@@ -25,7 +24,6 @@ export default function LoginForm() {
         }
     })
     const router = useRouter()
-    const qc = useQueryClient()
     const loginSubmit = async (data: AuthLogin) => {
         if (isLoading) return
         setIsLoading(true)
@@ -56,7 +54,7 @@ export default function LoginForm() {
             {/* Email */}
             <label className="floating-label">
                 <span>Email</span>
-                <input {...register('email', emailRegisterOptions)} name="email" type="text" placeholder="Email ..." className="input input-md bg-base-200 rounded-2xl" />
+                <input {...register('email', emailRegisterOptions)} type="text" placeholder="Email ..." className="input input-md bg-base-200 rounded-2xl" />
             </label>
             {/* email errors */}
             {errors.email && <div className='text-xs text-error -mt-2 ps-3'>{errors.email.message}</div>}
