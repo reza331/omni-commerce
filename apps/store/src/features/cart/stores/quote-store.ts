@@ -17,3 +17,4 @@ const useQuoteStore = create<QuoteStore>((set) => ({
 
 export const useCartQuote = () => useQuoteStore(state => state.quote)
 export const useCartQuoteActions = () => useQuoteStore(state => state.actions)
+export const resetQuoteStore = () => useQuoteStore.setState({ quote: null })
