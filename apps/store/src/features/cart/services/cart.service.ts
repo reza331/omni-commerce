@@ -1,8 +1,8 @@
-import { api } from "@/api/api"
+import { api } from "@/shared/libs/api/api"
 import { CartItem, CartResponse } from "@repo/shared"
 
 export const cartApi = {
-    getCart: () => {
+    getCart: (signal?:AbortSignal) => {
         return api<CartResponse>('/proxy/cart')
     },
     addToCart: (item: CartItem) => {

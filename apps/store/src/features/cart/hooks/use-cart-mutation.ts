@@ -9,11 +9,14 @@ import useCart from './use-cart'
 import { cartSignalKey, lockSignalKey } from '@/features/auth/components/sync'
 import NormalToast from '@/shared/components/toasts/normal-toast'
 import { useAuthStateActions } from '@/features/auth/stores/auth-store'
+import { useCartQuoteActions } from '../stores/quote-store'
 
 export default function useCartMutation() {
     const { data, isError, isLoading, isLoadingError } = useCart()
     const qc = useQueryClient()
     const { setLock } = useAuthStateActions()
+    const { setQuote } = useCartQuoteActions()
+
     return useMutation({
         mutationKey: ['cart', 'add'],
         mutationFn: async (item: CartItem) => {
@@ -32,6 +35,7 @@ export default function useCartMutation() {
             }
         },
         onMutate: async (variables) => {
+            setQuote(null)
             localStorage.setItem(lockSignalKey, '1')
             setLock(true)
             await qc.cancelQueries({ queryKey: ['cart'] })

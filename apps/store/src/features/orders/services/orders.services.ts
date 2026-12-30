@@ -1,4 +1,4 @@
-import { api } from "@/api/api"
+import { api } from "@/shared/libs/api/api"
 import { CheckoutQuoteResponse, OrderResponse, OrdersResponse, PaymentByOrderResponse, PaymentCheckoutPayLoad } from "@repo/shared"
 
 export const purchaseDraftKey = 'purchase-draft'

@@ -7,8 +7,8 @@ export default function useCart() {
     const hasAuthCookies = useHasAuthCookies()
     return useQuery<CartResponse | null, NormalizedError>({
         queryKey: ['cart'],
-        queryFn: async () => {
-            return (await cartApi.getCart()).data
+        queryFn: async ({signal}) => {
+            return (await cartApi.getCart(signal)).data
         },
         retry: (failureCount, error) => {
             if (error.status && (error.status >= 400 && error.status < 500)) return false

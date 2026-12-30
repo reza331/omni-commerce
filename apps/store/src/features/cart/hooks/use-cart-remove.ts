@@ -4,16 +4,19 @@ import { cartSignalKey, lockSignalKey } from "@/features/auth/components/sync";
 import { useAuthStateActions } from "@/features/auth/stores/auth-store";
 import { useIsDeletingActions } from "../stores/deleting-store";
 import { useState } from "react";
+import { useCartQuoteActions } from "../stores/quote-store";
 
 export default function useCartRemove() {
     const qc = useQueryClient()
     const { setLock } = useAuthStateActions()
     const { setDeleting } = useIsDeletingActions()
     const [deleteLoading, setDeleteLoading] = useState(false)
+    const { setQuote } = useCartQuoteActions()
     const deleteMutation = useMutation({
         mutationKey: ['cart', 'remove'],
         mutationFn: (productId: string) => cartApi.removeFromCart(productId),
         onMutate: () => {
+            setQuote(null)
             localStorage.setItem(lockSignalKey, '1')
             setLock(true)
             setDeleting(true)

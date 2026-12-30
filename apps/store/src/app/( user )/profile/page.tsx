@@ -2,7 +2,7 @@
 import RequireLogin from "@/features/auth/components/require-login"
 import useMe from "@/features/auth/hooks/use-me"
 import useWallet from "@/features/wallet/hooks/use-wallet"
-import { capitalize } from "@/utils/utils"
+import { capitalize } from "@/shared/utils/utils"
 
 export default function ProfilePage() {
 

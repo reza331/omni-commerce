@@ -1,4 +1,4 @@
-import { formatDate } from '@/utils/utils'
+import { formatDate } from '@/shared/utils/utils'
 import { Order } from '@repo/shared'
 import { Dispatch, RefObject, SetStateAction } from 'react'
 import { AiOutlineClose } from 'react-icons/ai'

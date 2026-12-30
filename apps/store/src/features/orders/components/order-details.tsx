@@ -1,5 +1,5 @@
 import QuoteLineItem from "@/features/cart/components/quote-line-item";
-import { capitalize, formatDate } from "@/utils/utils";
+import { capitalize, formatDate } from "@/shared/utils/utils";
 import { Order } from "@repo/shared";
 import { useRouter } from "next/navigation";
 import { RefObject } from "react";

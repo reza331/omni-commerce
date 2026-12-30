@@ -1,4 +1,4 @@
-import { api } from "@/api/api"
+import { api } from "@/shared/libs/api/api"
 import { CategoriesResponse, ProductResponse, ProductsResponse } from "@repo/shared"
 
 export const productsApi = {

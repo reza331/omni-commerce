@@ -17,7 +17,7 @@ export default function FiltersArea({ children }: PropsWithChildren) {
 function Content({ children }: PropsWithChildren) {
     const { mount } = useMount()
     const { search, setSearh, setIntracted, clearFilters } = useFilterLogic()
-    const changeHandler = (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
+    const changeHandler = (e: ChangeEvent<HTMLInputElement>) => {
         setIntracted(true)
         setSearh(e.target.value)
     }

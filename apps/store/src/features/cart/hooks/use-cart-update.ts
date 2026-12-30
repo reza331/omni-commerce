@@ -6,14 +6,17 @@ import { toast } from "sonner";
 import { cartSignalKey, lockSignalKey } from "@/features/auth/components/sync";
 import { useAuthStateActions } from "@/features/auth/stores/auth-store";
 import ErrorToast from "@/shared/components/toasts/error-toast";
+import { useCartQuoteActions } from "../stores/quote-store";
 
 export default function useCartUpdate() {
     const qc = useQueryClient()
     const { setLock } = useAuthStateActions()
     const [isUpdating, setIsUpdating] = useState(false)
+    const { setQuote } = useCartQuoteActions()
     const cartUpdateMutation = useMutation({
         mutationKey: ['cart', 'update'],
         onMutate: () => {
+            setQuote(null)
             localStorage.setItem(lockSignalKey, '1')
             setIsUpdating(true)
             setLock(true)

@@ -7,7 +7,7 @@ export default function useWallet() {
     const hasAuthCookies = useHasAuthCookies()
     return useQuery<{ data: WalletResponse | null }, NormalizedError>({
         queryKey: ['wallet'],
-        queryFn: () => walletApi.getWallet(),
+        queryFn: ({ signal }) => walletApi.getWallet(signal),
         staleTime: 1000 * 60 * 5,
         enabled: hasAuthCookies,
         retry: (failureCount, error) => {

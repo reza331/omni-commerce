@@ -1,8 +1,8 @@
-import { api } from "@/api/api"
+import { api } from "@/shared/libs/api/api"
 import { WalletResponse } from "@repo/shared"
 
 export const walletApi = {
-    getWallet: () => {
+    getWallet: (signal?: AbortSignal) => {
         return api<WalletResponse>('/proxy/wallet')
     },
 }

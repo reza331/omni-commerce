@@ -28,7 +28,7 @@ export default function useFilterLogic() {
       window.history.pushState(null, '', query ? `?${query}` : window.location.pathname)
     }, 400)
     return () => clearTimeout(timer)
-  }, [intracted, search])
+  }, [intracted, search, searchParams])
 
   return { search, setSearh, setIntracted, clearFilters }
 

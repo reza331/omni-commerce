@@ -1,7 +1,7 @@
 import { NormalizedError, ProductsResponse } from "@repo/shared";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { productsApi } from "../services/product.service";
-import { areParamsEqual } from "@/utils/utils";
+import { areParamsEqual } from "@/shared/utils/utils";
 
 export default function useProducts(serverParams?: string, params?: string, serverData?: ProductsResponse | null) {
 

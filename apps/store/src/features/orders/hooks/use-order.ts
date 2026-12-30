@@ -14,5 +14,6 @@ export default function useOrder(orderID: string) {
             if (error.code === 'NETWORK_ERROR') return failureCount < 3
             return false
         },
+        enabled: !!orderID
     })
 }
